@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F3EE"> <!-- Кремовый фон как на макете -->
+    android:background="@color/beige">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -15,18 +15,35 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="15dp">
 
-            <!-- Заголовок -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="20dp"
-                android:fontFamily="@font/zen_old_mincho_black"
-                android:text="ЧЕЛЛЕНДЖ МЕСЯЦА"
-                android:textColor="#67370C"
-                android:textSize="18sp" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_marginTop="40dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:text="ЧЕЛЛЕНДЖ МЕСЯЦА"
+                    android:textColor="@color/dark_brown"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <ImageButton
+                    android:id="@+id/btnClose"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:src="@drawable/ic_close"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/tvDaysLeft"
@@ -35,10 +52,9 @@
                 android:layout_marginTop="25dp"
                 android:fontFamily="@font/carlito_regular"
                 android:text="Осталось 30 дней"
-                android:textColor="#AC7F5E"
-                android:textSize="14sp" />
+                android:textColor="@color/brown"
+                android:textSize="12sp" />
 
-            <!-- Карточка практики (аудио) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -49,39 +65,40 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="12dp">
+                    android:padding="10dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/ivPracticeCover"
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/img_transformation"
+                        android:src="@drawable/img_player"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent" />
+                        app:shapeAppearanceOverlay="@style/SpecificCornerRadius" />
 
                     <TextView
+                        android:layout_marginTop="10dp"
                         android:id="@+id/tvPracticeTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp"
+                        android:layout_marginStart="10dp"
                         android:fontFamily="@font/zen_old_mincho_semi_bold"
                         android:text="ПРАКТИКА ТИШИНЫ"
-                        android:textColor="#67370C"
-                        android:textSize="14sp"
+                        android:textColor="@color/dark_brown"
+                        android:textSize="10sp"
                         app:layout_constraintStart_toEndOf="@id/ivPracticeCover"
-                        app:layout_constraintTop_toTopOf="@id/ivPracticeCover" />
+                        app:layout_constraintTop_toTopOf="@+id/ivPracticeCover" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/carlito_regular"
                         android:text="7 минут"
-                        android:textColor="#AC7F5E"
+                        android:textColor="@color/grey"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="@id/tvPracticeTitle"
-                        app:layout_constraintTop_toBottomOf="@id/tvPracticeTitle" />
+                        app:layout_constraintTop_toBottomOf="@+id/tvPracticeTitle" />
 
                     <ImageView
                         android:layout_width="20dp"
@@ -93,22 +110,23 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Описание -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="15dp"
                 android:fontFamily="@font/carlito_regular"
-                android:lineSpacingExtra="4dp"
-                android:text="В рамках 30-дневного челленджа каждый день выделяйте 7 минут на полную тишину..."
+                android:lineSpacingExtra="1dp"
+                android:text="В рамках 30-дневного челленджа каждый день выделяйте 7 минут
+на полную тишину: отключите все устройства, закройте глаза и просто наблюдайте за своим дыханием. В это время не реагируйте
+на внутренний диалог — позвольте мыслям приходить и уходить,
+как облакам, не вовлекаясь в них. "
                 android:textColor="#67370C"
                 android:textSize="13sp" />
 
-            <!-- Белая карточка с днями (RecyclerView) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginBottom="20dp"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
@@ -126,17 +144,19 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Кнопка Рейтинг -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnRating"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_margin="20dp"
-        android:backgroundTint="#C19A7B"
+        android:layout_height="55dp"
+        android:layout_marginHorizontal="70dp"
+        android:layout_marginBottom="62dp"
+        android:backgroundTint="@color/light_brown"
         android:fontFamily="@font/zen_old_mincho_semi_bold"
         android:text="РЕЙТИНГ"
         android:textColor="@color/white"
-        app:cornerRadius="15dp"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

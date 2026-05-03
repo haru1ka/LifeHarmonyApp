@@ -39,6 +39,9 @@ class ChallengeProgressFragment : Fragment(R.layout.fragment_challenge_progress)
         binding.ivPracticeCover.setOnClickListener {
             findNavController().navigate(R.id.action_challengeProgressFragment_to_playerFragment)
         }
+        binding.btnClose.setOnClickListener {
+            findNavController().navigate(R.id.action_challengeProgressFragment_to_homeFragment)
+        }
 
         // Устанавливаем начальное значение счетчика
         updateDaysRemaining(0)

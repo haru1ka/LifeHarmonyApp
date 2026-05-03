@@ -3,7 +3,7 @@
     <!-- Когда день отмечен -->
     <item android:state_selected="true">
         <shape android:shape="oval">
-            <solid android:color="#AC7F5E" /> <!-- Коричневый из макета -->
+            <solid android:color="@color/day_color" />
             <size android:width="20dp" android:height="20dp"/>
         </shape>
     </item>

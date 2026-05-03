@@ -25,11 +25,15 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
 
         setupMediaPlayer()
         setupControls()
+
+        binding.btnClosePlayer.setOnClickListener {
+            findNavController().popBackStack()
+        }
     }
 
     private fun setupMediaPlayer() {
         // Убедитесь, что ваш аудиофайл лежит в res/raw/practice_silence.mp3
-        mediaPlayer = MediaPlayer.create(requireContext(), R.raw.yoursong)
+        mediaPlayer = MediaPlayer.create(requireContext(), R.raw.challenge1)
 
         mediaPlayer?.setOnPreparedListener {
             binding.seekBar.max = it.duration
