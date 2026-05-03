@@ -33,6 +33,7 @@ class BottomSheetChallenge : BottomSheetDialogFragment() {
 
         binding.btnStart.setOnClickListener {
             findNavController().navigate(R.id.action_global_challengeProgressFragment)
+            dismiss()
         }
     }
 

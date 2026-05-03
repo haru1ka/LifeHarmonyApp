@@ -3,6 +3,7 @@ package com.example.lifeharmonyapp.data
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.databinding.FragmentChallengeProgressBinding
@@ -17,6 +18,8 @@ class ChallengeProgressFragment : Fragment(R.layout.fragment_challenge_progress)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentChallengeProgressBinding.bind(view)
+
+
 
         // 1. Создаем данные (список от 1 до 30)
         val daysList = List(totalDays) { index -> ChallengeDay(index + 1) }
@@ -33,9 +36,13 @@ class ChallengeProgressFragment : Fragment(R.layout.fragment_challenge_progress)
             layoutManager = GridLayoutManager(context, 4)
             adapter = challengeAdapter
         }
+        binding.ivPracticeCover.setOnClickListener {
+            findNavController().navigate(R.id.action_challengeProgressFragment_to_playerFragment)
+        }
 
         // Устанавливаем начальное значение счетчика
         updateDaysRemaining(0)
+
     }
 
     private fun updateDaysRemaining(completed: Int) {
