@@ -95,6 +95,9 @@
         <action
             android:id="@+id/action_homeFragment_to_profileFragment"
             app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_stepFragment"
+            app:destination="@id/stepFragment" />
     </fragment>
     <fragment
         android:id="@+id/editProfileFragment"
@@ -152,5 +155,10 @@
         android:name="com.example.lifeharmonyapp.PlayerFragment"
         android:label="PlayerFragment"
         tools:layout="@layout/fragment_player"/>
+    <fragment
+        android:id="@+id/stepFragment"
+        android:name="com.example.lifeharmonyapp.StepFragment"
+        android:label="StepFragment"
+        tools:layout="@layout/fragment_step"/>
 
 </navigation>

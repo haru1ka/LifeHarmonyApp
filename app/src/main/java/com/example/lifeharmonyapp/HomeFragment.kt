@@ -66,6 +66,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         setupClickListeners()
 
+        binding.cardWheel.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_stepFragment)
+        }
         binding.tvProfile.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_profileFragment)
         }
