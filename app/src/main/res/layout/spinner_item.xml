@@ -5,8 +5,8 @@
 
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:fontFamily="@font/zen_old_mincho_regular"
+    android:fontFamily="@font/carlito_regular"
     android:padding="10dp"
-    android:textColor="@color/brown_text"
-    android:textSize="20sp"
+    android:textColor="@color/dark_brown2"
+    android:textSize="15sp"
     android:singleLine="true" />

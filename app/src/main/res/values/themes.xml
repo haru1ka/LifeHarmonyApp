@@ -1,9 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.LifeHarmonyApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Theme.LifeHarmonyApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    </style>
+    <style name="CustomBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
     </style>
 
-    <style name="Theme.LifeHarmonyApp" parent="Base.Theme.LifeHarmonyApp" />
+    <style name="CustomBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="CircleImageStyle">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="SpecificCornerRadius">
+        <item name="cornerSize">10dp</item>
+    </style>
 </resources>
