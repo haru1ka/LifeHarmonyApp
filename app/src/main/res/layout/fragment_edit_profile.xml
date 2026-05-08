@@ -70,9 +70,9 @@
                 android:layout_height="20dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/underline_edit_text"
-                android:fontFamily="@font/zen_old_mincho_regular"
+                android:fontFamily="@font/carlito_regular"
                 android:textColor="@color/dark_brown2"
-                android:textSize="20sp"
+                android:textSize="15sp"
                 android:inputType="text" />
 
             <TextView
@@ -90,9 +90,9 @@
                 android:layout_height="20dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/underline_edit_text"
-                android:fontFamily="@font/zen_old_mincho_regular"
+                android:fontFamily="@font/carlito_regular"
                 android:textColor="@color/dark_brown2"
-                android:textSize="20sp" />
+                android:textSize="15sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -110,9 +110,9 @@
                 android:layout_marginTop="10dp"
                 android:inputType="textEmailAddress"
                 android:background="@drawable/underline_edit_text"
-                android:fontFamily="@font/zen_old_mincho_regular"
+                android:fontFamily="@font/carlito_regular"
                 android:textColor="@color/dark_brown2"
-                android:textSize="20sp" />
+                android:textSize="15sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -130,9 +130,9 @@
                 android:layout_marginTop="10dp"
                 android:inputType="date"
                 android:background="@drawable/underline_edit_text"
-                android:fontFamily="@font/zen_old_mincho_regular"
+                android:fontFamily="@font/carlito_regular"
                 android:textColor="@color/dark_brown2"
-                android:textSize="20sp" />
+                android:textSize="15sp" />
 
             <TextView
                 android:layout_width="wrap_content"

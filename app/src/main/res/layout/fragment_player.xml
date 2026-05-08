@@ -79,7 +79,7 @@
         android:id="@+id/tvCurrentTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
         android:text="02:53"
         android:textSize="12sp"
         app:layout_constraintStart_toStartOf="@id/seekBar"
@@ -89,7 +89,7 @@
         android:id="@+id/tvTotalTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
         android:text="07:20"
         android:textSize="12sp"
         app:layout_constraintEnd_toEndOf="@id/seekBar"
@@ -107,10 +107,16 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_like"
+            android:layout_marginEnd="45dp"/>
+
+        <ImageView
             android:id="@+id/btnRewind"
             android:layout_width="34dp"
             android:layout_height="34dp"
-            android:layout_marginEnd="24dp"
+            android:layout_marginEnd="45dp"
             android:src="@drawable/ic_rewind_10" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -127,8 +133,16 @@
             android:id="@+id/btnForward"
             android:layout_width="34dp"
             android:layout_height="34dp"
-            android:layout_marginStart="24dp"
+            android:layout_marginStart="45dp"
             android:src="@drawable/ic_forward_10" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_download"
+            android:layout_marginStart="45dp"/>
+        
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
