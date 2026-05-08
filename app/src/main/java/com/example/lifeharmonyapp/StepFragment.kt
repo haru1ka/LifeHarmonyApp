@@ -3,7 +3,6 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import com.example.lifeharmonyapp.databinding.FragmentStepBinding
-import com.google.android.material.slider.Slider
 
 class StepFragment : Fragment(R.layout.fragment_step) {
 
@@ -18,25 +17,24 @@ class StepFragment : Fragment(R.layout.fragment_step) {
         updateUi()
 
         binding.scoreSlider.addOnChangeListener { _, value, _ ->
-            binding.wheelView.updateScore(currentIdx, value.toInt())
+            // Обновляем состояние во View (размер сектора и иконку в центре)
+            binding.wheelView.updateState(currentIdx, value.toInt())
         }
 
         binding.btnNext.setOnClickListener {
             if (currentIdx < binding.wheelView.sectors.size - 1) {
                 currentIdx++
                 updateUi()
-            } else {
-                // Конец теста - переход на экран результатов
+                // Синхронизируем View с новым индексом сферы
+                binding.wheelView.updateState(currentIdx, binding.wheelView.sectors[currentIdx].score)
             }
         }
     }
 
     private fun updateUi() {
         val sector = binding.wheelView.sectors[currentIdx]
-        binding.tvTitle.text = sector.title
+        binding.tvTitle.text = sector.title.uppercase()
         binding.tvQuestions.text = sector.questions.joinToString("\n\n")
-
-        // Устанавливаем значение ползунка из текущего сектора (по умолчанию будет 5.0)
         binding.scoreSlider.value = sector.score.toFloat()
     }
 
