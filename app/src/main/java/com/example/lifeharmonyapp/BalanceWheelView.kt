@@ -27,14 +27,14 @@ class BalanceWheelView @JvmOverloads constructor(
 
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 3f
-        color = Color.parseColor("#A3846B")
+        strokeWidth = 8f
+        color = Color.parseColor("#AC7F5E")
     }
 
     private val activeLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = 8f
-        color = Color.parseColor("#A3846B")
+        strokeWidth = 10f
+        color = Color.parseColor("#67370C")
     }
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -48,23 +48,60 @@ class BalanceWheelView @JvmOverloads constructor(
         val centerY = height / 2f
         val maxRadius = Math.min(centerX, centerY) * 1f
 
+        // Фиксированный радиус центра: 35dp (итого размер 70dp)
+        val fixedCenterRadius = 35.dpToPx(context)
+
+        val sweepAngle = 360f / sectors.size
+
         sectors.forEachIndexed { index, sector ->
-            val currentRadius = maxRadius * (sector.score / 10f).coerceAtLeast(0.1f)
-            val rect = RectF(centerX - currentRadius, centerY - currentRadius,
-                centerX + currentRadius, centerY + currentRadius)
-
-            val sweepAngle = 60f
-            canvas.drawArc(rect, sector.startAngle, sweepAngle, true, fillPaint)
-
-            val paintToUse = if (index == currentActiveIndex) activeLinePaint else linePaint
-            canvas.drawArc(rect, sector.startAngle, sweepAngle, true, paintToUse)
-
-            // Иконки секторов на фиксированном расстоянии
-            drawStaticIconInSector(canvas, centerX, centerY, maxRadius * 0.75f, sector, sweepAngle)
+            if (index != currentActiveIndex) {
+                // Передаем фиксированный радиус в функцию отрисовки сектора
+                drawSectorPath(canvas, centerX, centerY, maxRadius, sector, sweepAngle, false, fixedCenterRadius)
+            }
         }
 
-        // Центр с динамической иконкой
-        drawDynamicCenter(canvas, centerX, centerY, maxRadius * 0.22f)
+        if (currentActiveIndex in sectors.indices) {
+            drawSectorPath(canvas, centerX, centerY, maxRadius, sectors[currentActiveIndex], sweepAngle, true, fixedCenterRadius)
+        }
+
+        sectors.forEachIndexed { index, sector ->
+            drawStaticIconInSector(canvas, centerX, centerY, maxRadius * 0.4f, sector, sweepAngle)
+        }
+
+        // Рисуем центр с новым радиусом
+        drawDynamicCenter(canvas, centerX, centerY, fixedCenterRadius)
+    }
+
+    // Вынесенная функция для отрисовки геометрии сектора
+    private fun drawSectorPath(
+        canvas: Canvas, cx: Float, cy: Float, maxR: Float,
+        sector: Sector, sweep: Float, isActive: Boolean,
+        centerCircleRadius: Float
+    ) {
+        val startRadius = centerCircleRadius // Сектор начинается ровно от края круга
+
+        // Вычисляем внешний радиус сектора на основе баллов
+        val scoreRatio = (sector.score / 10f).coerceAtLeast(0.1f)
+        val outerRadius = startRadius + (maxR - startRadius) * scoreRatio
+
+        val path = Path()
+
+        // 1. Создаем прямоугольники для внешней и внутренней дуг
+        val outerRect = RectF(cx - outerRadius, cy - outerRadius, cx + outerRadius, cy + outerRadius)
+        val innerRect = RectF(cx - startRadius, cy - startRadius, cx + startRadius, cy + startRadius)
+
+        // 2. Строим контур сектора:
+        // Рисуем внешнюю дугу
+        path.arcTo(outerRect, sector.startAngle, sweep)
+        // Соединяем с внутренней дугой (она автоматически создаст боковую линию)
+        path.arcTo(innerRect, sector.startAngle + sweep, -sweep)
+        path.close() // Замыкаем путь, рисуя вторую боковую линию к началу
+
+        // 3. Отрисовка
+        canvas.drawPath(path, fillPaint)
+
+        val paintToUse = if (isActive) activeLinePaint else linePaint
+        canvas.drawPath(path, paintToUse)
     }
 
     private fun drawStaticIconInSector(canvas: Canvas, cx: Float, cy: Float, fixedPosRadius: Float, sector: Sector, sweepAngle: Float) {
@@ -129,7 +166,8 @@ class BalanceWheelView @JvmOverloads constructor(
         }
         return super.onTouchEvent(event)
     }
-
+    private fun Int.dpToPx(context: android.content.Context): Float =
+        (this * context.resources.displayMetrics.density)
     fun updateState(index: Int, score: Int) {
         if (index in sectors.indices) {
             sectors[index].score = score

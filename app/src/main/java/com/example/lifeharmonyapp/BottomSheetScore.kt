@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.example.lifeharmonyapp.databinding.LayoutScoreBottomSheetBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
@@ -29,10 +30,20 @@ class ScoreBottomSheetFragment(
 
         updateUi()
 
-        binding.scoreSlider.addOnChangeListener { _, value, _ ->
-            val score = value.toInt()
-            binding.tvCurrentScore.text = "$score / 10"
-            binding.wheelView.updateState(currentIdx, score)
+
+        binding.scoreSlider.addOnChangeListener { slider, value, fromUser ->
+            val progress = (value - slider.valueFrom) / (slider.valueTo - slider.valueFrom)
+
+            // Обновляем текст
+            binding.tvCurrentScore.text = "${value.toInt()} / 10"
+
+            // Двигаем визуальный Thumb программно
+            val params = binding.sliderThumb.layoutParams as ConstraintLayout.LayoutParams
+            params.horizontalBias = progress
+            binding.sliderThumb.layoutParams = params
+
+            // Обновляем колесо
+            binding.wheelView.updateState(currentIdx, value.toInt())
         }
 
         binding.btnNext.setOnClickListener {
