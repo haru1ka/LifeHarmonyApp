@@ -98,6 +98,9 @@
         <action
             android:id="@+id/action_homeFragment_to_stepFragment"
             app:destination="@id/stepFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_balanceFragment"
+            app:destination="@id/balanceFragment" />
     </fragment>
     <fragment
         android:id="@+id/editProfileFragment"
@@ -160,5 +163,10 @@
         android:name="com.example.lifeharmonyapp.StepFragment"
         android:label="StepFragment"
         tools:layout="@layout/fragment_step"/>
+    <fragment
+        android:id="@+id/balanceFragment"
+        android:name="com.example.lifeharmonyapp.BalanceFragment"
+        android:label="BalanceFragment"
+        tools:layout="@layout/fragment_balance"/>
 
 </navigation>
