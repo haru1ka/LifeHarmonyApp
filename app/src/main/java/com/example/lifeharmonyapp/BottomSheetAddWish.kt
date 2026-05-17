@@ -6,19 +6,23 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ProgressBar
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class BottomSheetAddWish : BottomSheetDialogFragment() {
+class BottomSheetAddWish(
+    private val sectors: List<Sector>,
+    private var targetCellId: Int = -1
+) : BottomSheetDialogFragment() {
 
     private lateinit var imageAdapter: WishImageAdapter
     private lateinit var btnSave: View
     private lateinit var etDescription: EditText
     private var selectedImageRes: Int? = null
     private var customImageUri: String? = null
-    private var targetCellId: Int = -1
+    //private var targetCellId: Int = -1
 
     // Ваши списки ресурсов
     private val educationImages = listOf(R.drawable.education1, R.drawable.education2,R.drawable.education2,
@@ -106,6 +110,15 @@ class BottomSheetAddWish : BottomSheetDialogFragment() {
                 dismiss()
             }
         }
+        if (sectors.size >= 6) {
+            view.findViewById<ProgressBar>(R.id.pbArcProgress1)?.progress = sectors[0].score
+            view.findViewById<ProgressBar>(R.id.pbArcProgress2)?.progress = sectors[1].score
+            view.findViewById<ProgressBar>(R.id.pbArcProgress3)?.progress = sectors[2].score
+            view.findViewById<ProgressBar>(R.id.pbArcProgress4)?.progress = sectors[3].score
+            view.findViewById<ProgressBar>(R.id.pbArcProgress5)?.progress = sectors[4].score
+            view.findViewById<ProgressBar>(R.id.pbArcProgress6)?.progress = sectors[5].score
+        }
+        view.findViewById<FrameLayout>(R.id.sphere1).performClick()
     }
 
     private fun setupSphereClick(root: View, sphereId: Int, images: List<Int>) {
