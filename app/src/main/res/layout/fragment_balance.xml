@@ -25,6 +25,7 @@
         app:layout_constraintStart_toStartOf="@id/wheelView"
         app:layout_constraintEnd_toEndOf="@id/wheelView" />
 
+
     <androidx.cardview.widget.CardView
         android:id="@+id/cardInfo"
         android:layout_width="0dp"
