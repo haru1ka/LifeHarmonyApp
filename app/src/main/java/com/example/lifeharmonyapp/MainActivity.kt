@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
 
         // 4. Управляем видимостью (показываем только на главном экране)
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id == R.id.homeFragment) {
+            if (destination.id == R.id.homeFragment || destination.id == R.id.balanceFragment) {
                 bottomNav.visibility = View.VISIBLE
             } else {
                 // Скрываем на логине, регистрации и т.д.
