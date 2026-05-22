@@ -8,6 +8,7 @@
     <color name="light_brown">#C69B78</color>
     <color name="day_color">#E5D8C5</color>
     <color name="grey">#C5CECF</color>
+    <color name="slider_color">#D5DAE0</color>
     <color name="light_grey">#ACB6B3</color>
     <color name="beige">#F6F1EB</color>
 </resources>

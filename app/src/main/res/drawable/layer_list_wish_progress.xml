@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape
+            android:shape="ring"
+            android:useLevel="false"
+            android:innerRadiusRatio="2.1"
+            android:thickness="1dp">
+            <solid android:color="#E0D7D0" />
+        </shape>
+    </item>
+
+    <item>
+        <shape
+            android:shape="ring"
+            android:useLevel="true"
+            android:innerRadiusRatio="2.1"
+            android:thickness="1dp">
+            <solid android:color="#A67C52" />
+        </shape>
+    </item>
+
+</layer-list>

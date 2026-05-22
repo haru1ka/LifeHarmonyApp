@@ -45,7 +45,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation("androidx.gridlayout:gridlayout:1.0.0")
-
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
     // --- НАСТРОЙКА ROOM ---
     val roomVersion = "2.8.4"
     implementation("androidx.room:room-runtime:$roomVersion")

@@ -7,6 +7,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.lifeharmonyapp.data.BottomSheetChallenge
 import com.example.lifeharmonyapp.databinding.FragmentHomeBinding
 import com.example.lifeharmonyapp.databinding.ItemWishAddBinding
+import androidx.fragment.app.activityViewModels
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -18,6 +19,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     // Список ячеек для поиска "первой свободной"
     private lateinit var cellsList: List<ItemWishAddBinding>
+    // Добавьте в самый верх HomeFragment к остальным переменным
+    private val viewModel: BalanceViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentHomeBinding.bind(view)
@@ -66,6 +69,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         setupClickListeners()
 
+        binding.cardWheel.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_balanceFragment)
+        }
         binding.tvProfile.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_profileFragment)
         }
@@ -107,7 +113,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     private fun openBottomSheet(cellId: Int) {
-        val bottomSheet = BottomSheetAddWish()
+        // Забираем список секторов с актуальными оценками
+        val currentSectors = viewModel.sectorsList
+
+        // Передаем этот список в конструктор шторки!
+        val bottomSheet = BottomSheetAddWish(sectors = currentSectors, targetCellId = cellId)
+
         bottomSheet.arguments = Bundle().apply {
             putInt("cell_id", cellId)
         }
