@@ -4,8 +4,8 @@
     <item>
         <shape
             android:shape="ring"
-            android:innerRadiusRatio="2.3"
-            android:thickness="1dp"
+            android:innerRadiusRatio="2.5"
+            android:thickness="4dp"
             android:useLevel="false">
             <solid android:color="#E0D7D0" />
         </shape>
@@ -14,10 +14,15 @@
     <item>
         <shape
             android:shape="ring"
-            android:innerRadiusRatio="2.3"
-            android:thickness="1dp"
+            android:innerRadiusRatio="2.5"
+            android:thickness="4dp"
             android:useLevel="true">
-            <solid android:color="#A67C52" />
+            <gradient
+                android:angle="0"
+                android:endColor="#A3846B"
+                android:startColor="#C4A890"
+                android:type="sweep"
+                android:useLevel="false"/>
         </shape>
     </item>
 

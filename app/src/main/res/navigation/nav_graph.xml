@@ -168,5 +168,39 @@
         android:name="com.example.lifeharmonyapp.BalanceFragment"
         android:label="BalanceFragment"
         tools:layout="@layout/fragment_balance"/>
+    <fragment
+        android:id="@+id/PersonalGrowthFragment"
+        android:name="com.example.lifeharmonyapp.ui.personalgrowth.PersonalGrowthFragment"
+        android:label="PersonalGrowthFragment"
+        tools:layout="@layout/fragment_personal_growth"/>
+    <fragment
+        android:id="@+id/spiritualityFragment"
+        android:name="com.example.lifeharmonyapp.ui.spirituality.SpiritualityFragment"
+        android:label="SpiritualityFragment"
+        tools:layout="@layout/fragment_spirituality"/>
+    <fragment
+        android:id="@+id/BrightnessLifeFragment"
+        android:name="com.example.lifeharmonyapp.ui.brignessLife.BrightnessLifeFragment"
+        android:label="BrightnessLifeFragment"
+        tools:layout="@layout/fragment_brightness_life"/>
+
+    <fragment
+        android:id="@+id/CareerFragment"
+        android:name="com.example.lifeharmonyapp.ui.career.CareerFragment"
+        android:label="CareerFragment"
+        tools:layout="@layout/fragment_career"/>
+
+    <fragment
+        android:id="@+id/HealthFragment"
+        android:name="com.example.lifeharmonyapp.ui.health.HealthFragment"
+        android:label="HealthFragment"
+        tools:layout="@layout/fragment_health"/>
+
+    <fragment
+        android:id="@+id/RelationshipsFragment"
+        android:name="com.example.lifeharmonyapp.ui.relationships.RelationshipsFragment"
+        android:label="RelationshipsFragment"
+        tools:layout="@layout/fragment_relationships"/>
+
 
 </navigation>
