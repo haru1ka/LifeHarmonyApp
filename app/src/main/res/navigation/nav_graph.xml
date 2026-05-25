@@ -165,14 +165,22 @@
         tools:layout="@layout/fragment_step"/>
     <fragment
         android:id="@+id/balanceFragment"
-        android:name="com.example.lifeharmonyapp.BalanceFragment"
+        android:name="com.example.lifeharmonyapp.ui.balance.BalanceFragment"
         android:label="BalanceFragment"
         tools:layout="@layout/fragment_balance"/>
     <fragment
         android:id="@+id/PersonalGrowthFragment"
         android:name="com.example.lifeharmonyapp.ui.personalgrowth.PersonalGrowthFragment"
         android:label="PersonalGrowthFragment"
-        tools:layout="@layout/fragment_personal_growth"/>
+        tools:layout="@layout/fragment_personal_growth">
+
+    <argument
+        android:name="score"
+        app:argType="integer"
+        android:defaultValue="0" />
+    </fragment>
+
+
     <fragment
         android:id="@+id/spiritualityFragment"
         android:name="com.example.lifeharmonyapp.ui.spirituality.SpiritualityFragment"
@@ -200,7 +208,12 @@
         android:id="@+id/RelationshipsFragment"
         android:name="com.example.lifeharmonyapp.ui.relationships.RelationshipsFragment"
         android:label="RelationshipsFragment"
-        tools:layout="@layout/fragment_relationships"/>
+        tools:layout="@layout/fragment_relationships">
+    <argument
+        android:name="score"
+        app:argType="integer"
+        android:defaultValue="0" />
+    </fragment>
 
 
 </navigation>
