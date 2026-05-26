@@ -45,6 +45,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.PersonalGrowthFragment -> {
                     bottomNav.visibility = View.VISIBLE
                 }
+
                 else -> {
                     bottomNav.visibility = View.GONE
                 }
@@ -59,9 +60,11 @@ class MainActivity : AppCompatActivity() {
                 R.id.spiritualityFragment,
                 R.id.PersonalGrowthFragment -> {
                     if (bottomNav.selectedItemId != R.id.balanceFragment) {
+                        // Отключаем слушатель на мгновение или просто меняем иконку, чтобы не вызвать рекурсию
                         bottomNav.menu.findItem(R.id.balanceFragment)?.isChecked = true
                     }
                 }
+
                 R.id.homeFragment -> {
                     if (bottomNav.selectedItemId != R.id.homeFragment) {
                         bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true

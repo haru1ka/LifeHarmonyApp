@@ -14,19 +14,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    // Карта для быстрого доступа к ячейкам по их ID
     private lateinit var cellsMap: Map<Int, ItemWishAddBinding>
 
-    // Список ячеек для поиска "первой свободной"
     private lateinit var cellsList: List<ItemWishAddBinding>
-    // Добавьте в самый верх HomeFragment к остальным переменным
     private val viewModel: BalanceViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentHomeBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
 
-        // Инициализируем ячейки
         cellsMap = mapOf(
             R.id.cell_1_1 to binding.cell11,
             R.id.cell_1_2 to binding.cell12,
@@ -38,7 +34,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             R.id.cell_3_3 to binding.cell33
         )
 
-        // Список в порядке заполнения (для логики круга)
         cellsList = listOf(
             binding.cell11, binding.cell12, binding.cell13,
             binding.cell21, binding.cell23,
@@ -58,11 +53,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val targetCellId = bundle.getInt("target_cell_id")
 
             if (targetCellId == R.id.cell_center) {
-                // ЛОГИКА ДЛЯ КРУГА: Ищем первую ячейку, где текст еще не установлен (скрыт слой AddState)
                 val firstEmptyCell = cellsList.find { it.layoutAddState.visibility == View.VISIBLE }
                 firstEmptyCell?.let { updateCellUI(it, img, txt,bundle) }
             } else {
-                // ЛОГИКА ДЛЯ КОНКРЕТНОЙ ЯЧЕЙКИ: Обновляем по ID
                 cellsMap[targetCellId]?.let { updateCellUI(it, img, txt,bundle) }
             }
         }
@@ -70,7 +63,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         setupClickListeners()
 
         binding.cardWheel.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_balanceFragment)
+            val bottomNav = requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+            bottomNav.selectedItemId = R.id.balanceFragment
         }
         binding.tvProfile.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_profileFragment)
@@ -113,10 +107,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     private fun openBottomSheet(cellId: Int) {
-        // Забираем список секторов с актуальными оценками
         val currentSectors = viewModel.sectorsList
 
-        // Передаем этот список в конструктор шторки!
         val bottomSheet = BottomSheetAddWish(sectors = currentSectors, targetCellId = cellId)
 
         bottomSheet.arguments = Bundle().apply {
