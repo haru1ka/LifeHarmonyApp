@@ -163,11 +163,13 @@
         android:name="com.example.lifeharmonyapp.StepFragment"
         android:label="StepFragment"
         tools:layout="@layout/fragment_step"/>
+
     <fragment
         android:id="@+id/balanceFragment"
         android:name="com.example.lifeharmonyapp.ui.balance.BalanceFragment"
         android:label="BalanceFragment"
         tools:layout="@layout/fragment_balance"/>
+
     <fragment
         android:id="@+id/PersonalGrowthFragment"
         android:name="com.example.lifeharmonyapp.ui.personalgrowth.PersonalGrowthFragment"
@@ -185,24 +187,45 @@
         android:id="@+id/spiritualityFragment"
         android:name="com.example.lifeharmonyapp.ui.spirituality.SpiritualityFragment"
         android:label="SpiritualityFragment"
-        tools:layout="@layout/fragment_spirituality"/>
+        tools:layout="@layout/fragment_spirituality">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
     <fragment
         android:id="@+id/BrightnessLifeFragment"
         android:name="com.example.lifeharmonyapp.ui.brignessLife.BrightnessLifeFragment"
         android:label="BrightnessLifeFragment"
-        tools:layout="@layout/fragment_brightness_life"/>
+        tools:layout="@layout/fragment_brightness_life">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
 
     <fragment
         android:id="@+id/CareerFragment"
         android:name="com.example.lifeharmonyapp.ui.career.CareerFragment"
         android:label="CareerFragment"
-        tools:layout="@layout/fragment_career"/>
+        tools:layout="@layout/fragment_career">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
 
     <fragment
         android:id="@+id/HealthFragment"
         android:name="com.example.lifeharmonyapp.ui.health.HealthFragment"
         android:label="HealthFragment"
-        tools:layout="@layout/fragment_health"/>
+        tools:layout="@layout/fragment_health">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
 
     <fragment
         android:id="@+id/RelationshipsFragment"

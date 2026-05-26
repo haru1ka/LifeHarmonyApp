@@ -29,20 +29,45 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
-        // 2. Находим саму панель
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_navigation)
 
-        // 3. Магия связки: теперь кнопки сами переключают фрагменты
         bottomNav.setupWithNavController(navController)
 
-        // 4. Управляем видимостью (показываем только на главном экране)
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id == R.id.homeFragment || destination.id == R.id.balanceFragment) {
-                bottomNav.visibility = View.VISIBLE
-            } else {
-                // Скрываем на логине, регистрации и т.д.
-                bottomNav.visibility = View.GONE
+            when (destination.id) {
+                R.id.homeFragment,
+                R.id.balanceFragment,
+                R.id.RelationshipsFragment,
+                R.id.HealthFragment,
+                R.id.CareerFragment,
+                R.id.BrightnessLifeFragment,
+                R.id.spiritualityFragment,
+                R.id.PersonalGrowthFragment -> {
+                    bottomNav.visibility = View.VISIBLE
+                }
+                else -> {
+                    bottomNav.visibility = View.GONE
+                }
+            }
+
+            when (destination.id) {
+                R.id.balanceFragment,
+                R.id.RelationshipsFragment,
+                R.id.HealthFragment,
+                R.id.CareerFragment,
+                R.id.BrightnessLifeFragment,
+                R.id.spiritualityFragment,
+                R.id.PersonalGrowthFragment -> {
+                    if (bottomNav.selectedItemId != R.id.balanceFragment) {
+                        bottomNav.menu.findItem(R.id.balanceFragment)?.isChecked = true
+                    }
+                }
+                R.id.homeFragment -> {
+                    if (bottomNav.selectedItemId != R.id.homeFragment) {
+                        bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
+                    }
+                }
             }
         }
-        }
     }
+}

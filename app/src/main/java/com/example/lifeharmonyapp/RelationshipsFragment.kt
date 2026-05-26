@@ -43,7 +43,6 @@ class RelationshipsFragment : Fragment() {
         initializeProgressIcons()
 
         setupClickListeners()
-        setupBottomNavigation()
 
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ОТНОШЕНИЯ" }?.score ?: 5
 
@@ -80,19 +79,6 @@ class RelationshipsFragment : Fragment() {
         }
     }
 
-    private fun setupBottomNavigation() {
-        binding.bottomNavigation.selectedItemId = R.id.balanceFragment
-
-        binding.bottomNavigation.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.balanceFragment -> {
-                    findNavController().navigateUp()
-                    true
-                }
-                else -> false
-            }
-        }
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()

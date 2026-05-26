@@ -1,20 +1,26 @@
 package com.example.lifeharmonyapp.ui.spirituality
 
 import android.graphics.Color
-import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.RotateAnimation
+import android.widget.ImageView
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.core.graphics.BlendModeColorFilterCompat
+import androidx.core.graphics.BlendModeCompat
+import androidx.navigation.fragment.findNavController
 import com.example.lifeharmonyapp.R
+import com.example.lifeharmonyapp.BalanceViewModel
 import com.example.lifeharmonyapp.databinding.FragmentSpiritualityBinding
 
 class SpiritualityFragment : Fragment() {
 
     private var _binding: FragmentSpiritualityBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: BalanceViewModel by activityViewModels()
 
     private lateinit var progressIcons: List<View>
 
@@ -35,9 +41,10 @@ class SpiritualityFragment : Fragment() {
 
         initializeProgressIcons()
         setupClickListeners()
-        setupBottomNavigation()
 
-        updateProgressIcons(5)
+        val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ДУХОВНОСТЬ" }?.score ?: 5
+
+        updateProgressIcons(currentScore)
     }
 
     private fun initializeProgressIcons() {
@@ -47,89 +54,28 @@ class SpiritualityFragment : Fragment() {
         )
     }
 
-    private fun updateProgressIcons(filledCount: Int) {
-        progressIcons.forEachIndexed { index, imageView ->
-            val color = if (index < filledCount) filledColor else emptyColor
-            imageView.setBackgroundColor(Color.TRANSPARENT)
-            (imageView as? android.widget.ImageView)?.setColorFilter(color, PorterDuff.Mode.SRC_IN)
+    private fun updateProgressIcons(score: Int) {
+        if (!::progressIcons.isInitialized) return
+
+        progressIcons.forEachIndexed { index, view ->
+            val imageView = view as? ImageView ?: return@forEachIndexed
+            val colorToApply = if (index < score) filledColor else emptyColor
+
+            val colorFilter = BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
+                colorToApply,
+                BlendModeCompat.SRC_IN
+            )
+
+            imageView.drawable?.colorFilter = colorFilter
         }
     }
 
     private fun setupClickListeners() {
         binding.btnClose.setOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
-        }
-
-        var isExpanded = false
-        binding.cardMyGoals.setOnClickListener {
-            isExpanded = !isExpanded
-            val animation = RotateAnimation(
-                if (isExpanded) 0f else 180f,
-                if (isExpanded) 180f else 0f,
-                RotateAnimation.RELATIVE_TO_SELF, 0.5f,
-                RotateAnimation.RELATIVE_TO_SELF, 0.5f
-            ).apply {
-                duration = 200
-                fillAfter = true
-            }
-            binding.ivDropdownArrow.startAnimation(animation)
-        }
-
-        binding.cardCourses.setOnClickListener {
-            showToast("Открыть курсы")
-        }
-
-        binding.cardMeditations.setOnClickListener {
-            showToast("Открыть медитации")
-        }
-
-        binding.cardMedia.setOnClickListener {
-            showToast("Открыть медиа")
-        }
-
-        binding.pbCircleProgress.progress = 5 // пример
-        updateProgressIcons(binding.pbCircleProgress.progress)
-    }
-
-    private fun setupBottomNavigation() {
-        binding.bottomNavigation.selectedItemId = R.id.balanceFragment
-
-        binding.bottomNavigation.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.homeFragment -> {
-                    navigateToFragment(R.id.homeFragment)
-                    true
-                }
-                R.id.homeFragment -> {
-                    navigateToFragment(R.id.homeFragment)
-                    true
-                }
-                R.id.balanceFragment -> {
-                    true
-                }
-                R.id.homeFragment -> {
-                    navigateToFragment(R.id.homeFragment)
-                    true
-                }
-                R.id.homeFragment -> {
-                    navigateToFragment(R.id.homeFragment)
-                    true
-                }
-                else -> false
-            }
+            findNavController().navigateUp()
         }
     }
-    private fun navigateToFragment(destinationId: Int) {
-        when (destinationId) {
-            R.id.homeFragment -> showToast("Переход: Главная")
-            R.id.homeFragment -> showToast("Переход: Мой день")
-            R.id.homeFragment -> showToast("Переход: Сообщество")
-            R.id.homeFragment -> showToast("Переход: Библиотека")
-        }
-    }
-    private fun showToast(message: String) {
-        android.widget.Toast.makeText(requireContext(), message, android.widget.Toast.LENGTH_SHORT).show()
-    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
