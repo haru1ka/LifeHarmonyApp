@@ -45,6 +45,8 @@ class PersonalGrowthFragment : Fragment() {
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ЛИЧНОСТНЫЙ РОСТ" }?.score ?: 5
 
         updateProgressIcons(currentScore)
+
+        binding.pbCircleProgress.progress = currentScore
     }
 
     private fun initializeProgressIcons() {

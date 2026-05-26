@@ -44,8 +44,9 @@ class BrightnessLifeFragment : Fragment() {
 
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ЯРКОСТЬ ЖИЗНИ" }?.score ?: 5
 
-        // 3. Динамически перекрашиваем шкалу
         updateProgressIcons(currentScore)
+
+        binding.pbCircleProgress.progress = currentScore
     }
 
     private fun initializeProgressIcons() {

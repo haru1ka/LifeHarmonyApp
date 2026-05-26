@@ -47,6 +47,8 @@ class RelationshipsFragment : Fragment() {
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ОТНОШЕНИЯ" }?.score ?: 5
 
         updateProgressIcons(currentScore)
+
+        binding.pbCircleProgress.progress = currentScore
     }
 
     private fun initializeProgressIcons() {

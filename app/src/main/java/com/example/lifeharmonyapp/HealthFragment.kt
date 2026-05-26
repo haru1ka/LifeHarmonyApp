@@ -45,6 +45,8 @@ class HealthFragment : Fragment() {
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ЗДОРОВЬЕ" }?.score ?: 5
 
         updateProgressIcons(currentScore)
+
+        binding.pbCircleProgress.progress = currentScore
     }
 
     private fun initializeProgressIcons() {

@@ -45,6 +45,8 @@ class CareerFragment : Fragment() {
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "КАРЬЕРА" }?.score ?: 5
 
         updateProgressIcons(currentScore)
+
+        binding.pbCircleProgress.progress = currentScore
     }
 
     private fun initializeProgressIcons() {

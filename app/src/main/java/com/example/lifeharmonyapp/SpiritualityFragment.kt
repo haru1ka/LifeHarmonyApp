@@ -45,6 +45,8 @@ class SpiritualityFragment : Fragment() {
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ДУХОВНОСТЬ" }?.score ?: 5
 
         updateProgressIcons(currentScore)
+
+        binding.pbCircleProgress.progress = currentScore
     }
 
     private fun initializeProgressIcons() {
