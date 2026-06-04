@@ -3,7 +3,6 @@ package com.example.lifeharmonyapp
 import androidx.lifecycle.ViewModel
 
 class BalanceViewModel : ViewModel() {
-    // Храним актуальный список секторов с дефолтными оценками (например, 7)
     var sectorsList: List<Sector> = mutableListOf(
         Sector("ОТНОШЕНИЯ", listOf("Насколько ваши текущие отношения (с партнером, семьей, друзьями) соответствуют тому уровню глубины и поддержки, \n" +
                 "о котором вы мечтаете? \n" +

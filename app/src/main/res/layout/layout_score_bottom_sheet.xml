@@ -157,6 +157,7 @@
                 android:layout_marginHorizontal="20dp"
                 app:backgroundTint="@null"
                 android:text="ДАЛЬШЕ"
+                android:textColor="@color/white"
                 android:fontFamily="@font/zen_old_mincho_semi_bold"
                 android:textSize="12sp"
                 android:background="@drawable/shape_button_question"
