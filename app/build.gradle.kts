@@ -1,8 +1,10 @@
 plugins {
     alias(libs.plugins.android.application)
-    // Ставим KSP, который дружит с Kotlin 2.x
-    id("com.google.devtools.ksp") version "2.3.2"
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.ksp)
+    id("kotlin-parcelize")
 }
+
 
 android {
     namespace = "com.example.lifeharmonyapp"
@@ -31,9 +33,13 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
     buildFeatures {
         viewBinding = true
     }
+
 }
 
 dependencies {
@@ -62,3 +68,4 @@ dependencies {
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
+
