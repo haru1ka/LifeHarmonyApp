@@ -12,5 +12,6 @@ data class Course(
     val imageUrl: String = "",
     val imageResId: Int? = null,
     val videoUrl: String = "",
-    val isApproved: Boolean = false // Удалили русский текст, теперь здесь всё чисто
+    val isApproved: Boolean = false,
+    var isStarted: Boolean = false
 ) : Parcelable

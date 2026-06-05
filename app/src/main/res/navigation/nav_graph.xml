@@ -237,6 +237,12 @@
         app:argType="integer"
         android:defaultValue="0" />
     </fragment>
+    <fragment
+        android:id="@+id/coursesFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.CoursesFragment"
+        android:label="CoursesFragment"
+        tools:layout="@layout/fragment_courses_list"/>
+    <action android:id="@+id/action_global_coursesFragment" app:destination="@id/coursesFragment"/>
 
 
 </navigation>

@@ -76,6 +76,12 @@ class PersonalGrowthFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
+        binding.cardCourses.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("sphere_name", "ЛИЧНОСТНЫЙ РОСТ")
+            }
+            findNavController().navigate(R.id.action_global_coursesFragment, bundle)
+        }
     }
 
 

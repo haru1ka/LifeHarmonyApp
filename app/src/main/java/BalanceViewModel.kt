@@ -1,8 +1,10 @@
 package com.example.lifeharmonyapp
 
 import androidx.lifecycle.ViewModel
+import com.example.lifeharmonyapp.data.model.Course
 
 class BalanceViewModel : ViewModel() {
+
     var sectorsList: List<Sector> = mutableListOf(
         Sector("ОТНОШЕНИЯ", listOf("Насколько ваши текущие отношения (с партнером, семьей, друзьями) соответствуют тому уровню глубины и поддержки, \n" +
                 "о котором вы мечтаете? \n" +
@@ -40,5 +42,61 @@ class BalanceViewModel : ViewModel() {
                 "и знаешь ли ты свои актуальные показатели? \n" +
                 "Какие сигналы своего тела ты регулярно игнорируешь?\n" +
                 "Сколько дней за последний месяц вы чувствовали себя  бодрым и полным сил?\n"), "Включает в себя физическое, ментальное, эмоциональное благополучие человека. Ее основу составляют регулярная физическая активность, сбалансированное питание и полноценный отдых для восстановления организма. Это профилактика заболеваний, управление стрессом и внимательное отношение к сигналам собственного тела. Инвестиции в эту сферу являются фундаментом для высокого качества жизни и реализации потенциала во всех остальных областях.", 7, 210f, R.drawable.ic_fitnes,iconWidthDp = 22, iconHeightDp = 32))
+    //В будущем БД
+    private val _allCourses = androidx.lifecycle.MutableLiveData<List<Course>>(
+        listOf(
+            Course(
+                id = "1",
+                title = "Материализация",
+                description = "Углубленный курс по проработке внутренних блоков и достижению целей...",
+                sphereType = "ЛИЧНОСТНЫЙ РОСТ",
+                imageResId = R.drawable.sfera18,
+                isApproved = true
+            ),
+            Course(
+                id = "2",
+                title = "Проверка",
+                description = "...",
+                sphereType = "ОТНОШЕНИЯ",
+                imageResId = R.drawable.sfera18,
+                isApproved = false
+            ),
+            Course(
+                id = "3",
+                title = "ЗДОРОВЬЕ",
+                description = "Углубленный курс по проработке внутренних блоков и достижению целей...",
+                sphereType = "ЗДОРОВЬЕ",
+                imageResId = R.drawable.sfera18,
+                isApproved = true
+            ),
+            Course(
+                id = "4",
+                title = "Материализация",
+                description = "Углубленный курс по проработке внутренних блоков и достижению целей...",
+                sphereType = "ЛИЧНОСТНЫЙ РОСТ",
+                imageResId = R.drawable.sfera18,
+                isApproved = true
+            )
 
+        )
+    )
+
+    // Модерация
+    fun getApprovedCoursesForSphere(sphereName: String): List<Course> {
+        return _allCourses.value?.filter {
+            it.sphereType.uppercase() == sphereName.uppercase() && it.isApproved
+        } ?: emptyList()
+    }
+
+    fun addNewCourseByModerator(course: Course) {
+        val currentList = _allCourses.value?.toMutableList() ?: mutableListOf()
+        currentList.add(course)
+        _allCourses.value = currentList
+    }
+    fun startCourse(courseId: String) {
+        val currentList = _allCourses.value?.map {
+            if (it.id == courseId) it.copy(isStarted = true) else it
+        }
+        _allCourses.value = currentList
+    }
 }
