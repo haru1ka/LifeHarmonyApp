@@ -241,8 +241,17 @@
         android:id="@+id/coursesFragment"
         android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.CoursesFragment"
         android:label="CoursesFragment"
-        tools:layout="@layout/fragment_courses_list"/>
+        tools:layout="@layout/fragment_courses_list">
+        <action
+            android:id="@+id/action_coursesFragment_to_courseDetailsFragment"
+            app:destination="@id/courseDetailsFragment" />
+    </fragment>
     <action android:id="@+id/action_global_coursesFragment" app:destination="@id/coursesFragment"/>
+    <fragment
+        android:id="@+id/courseDetailsFragment"
+        android:name="com.example.lifeharmonyapp.CourseDetailsFragment"
+        android:label="CourseDetailsFragment"
+        tools:layout="@layout/fragment_course_details"/>
 
 
 </navigation>

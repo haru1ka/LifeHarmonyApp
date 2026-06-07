@@ -7,8 +7,10 @@ import android.view.ViewGroup
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.lifeharmonyapp.BalanceViewModel
+import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.data.model.Course
 import com.example.lifeharmonyapp.databinding.FragmentCoursesListBinding
 import com.example.lifeharmonyapp.ui.adapter.CourseAdapter
@@ -26,6 +28,7 @@ class CoursesFragment : Fragment() {
     private var currentSphereName: String = "ЛИЧНОСТНЫЙ РОСТ"
 
     private var currentTabPosition = 0
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,10 +63,23 @@ class CoursesFragment : Fragment() {
 
         loadAndFilterData()
 
+
     }
 
     private fun setupRecyclerView() {
+        // Передаем лямбду, которая будет срабатывать при клике
         courseAdapter = CourseAdapter(emptyList()) { selectedCourse ->
+            // Здесь мы обрабатываем навигацию
+            val bundle = Bundle().apply {
+                putString("COURSE_ID", selectedCourse.id)
+            }
+
+            // Переход на экран деталей курса
+            // Убедитесь, что ID действия совпадает с тем, что в вашем nav_graph.xml
+            findNavController().navigate(
+                R.id.action_coursesFragment_to_courseDetailsFragment,
+                bundle
+            )
         }
 
         binding.rvCourses.apply {
