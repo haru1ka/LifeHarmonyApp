@@ -33,7 +33,6 @@ class CoursesFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Исправлено: теперь ищем ключ "sphere_name"
         arguments?.getString("sphere_name")?.let {
             currentSphereName = it
         }
@@ -67,15 +66,11 @@ class CoursesFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        // Передаем лямбду, которая будет срабатывать при клике
         courseAdapter = CourseAdapter(emptyList()) { selectedCourse ->
-            // Здесь мы обрабатываем навигацию
             val bundle = Bundle().apply {
                 putString("COURSE_ID", selectedCourse.id)
             }
-
             // Переход на экран деталей курса
-            // Убедитесь, что ID действия совпадает с тем, что в вашем nav_graph.xml
             findNavController().navigate(
                 R.id.action_coursesFragment_to_courseDetailsFragment,
                 bundle

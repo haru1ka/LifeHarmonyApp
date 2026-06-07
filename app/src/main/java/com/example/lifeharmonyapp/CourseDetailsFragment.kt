@@ -18,7 +18,6 @@ class CourseDetailsFragment : Fragment(R.layout.fragment_course_details) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentCourseDetailsBinding.bind(view)
 
-        // Получаем ID из аргументов
         val courseId = arguments?.getString("COURSE_ID") ?: return
         val course = viewModel.getCourseById(courseId)
 
@@ -35,8 +34,10 @@ class CourseDetailsFragment : Fragment(R.layout.fragment_course_details) {
 
         binding.btnJoin.setOnClickListener {
             viewModel.startCourse(courseId)
-            // Можно добавить сообщение, что курс начат
-            findNavController().navigateUp()
+            val bundle = Bundle().apply {
+                putString("COURSE_ID", courseId)
+            }
+            findNavController().navigate(R.id.action_courseDetailsFragment_to_courseLessonsFragment, bundle)
         }
     }
 

@@ -2,6 +2,7 @@ package com.example.lifeharmonyapp
 
 import androidx.lifecycle.ViewModel
 import com.example.lifeharmonyapp.data.model.Course
+import com.example.lifeharmonyapp.data.model.Lesson
 
 class BalanceViewModel : ViewModel() {
 
@@ -63,7 +64,15 @@ class BalanceViewModel : ViewModel() {
 Итог: Ты перестаешь быть «пассажиром» своей жизни и садишься за руль, настраивая навигатор на деньги, успех и нужные результаты.""",
                 sphereType = "ЛИЧНОСТНЫЙ РОСТ",
                 imageResId = R.drawable.sfera18,
-                isApproved = true
+                isApproved = true,
+                lessons = listOf(
+                    Lesson(id = "1","ЗАКОН ДЕНЕГ", isLocked = false, isCompleted = false),
+                    Lesson(id = "2","Кто такой бедный человек?", isLocked = true,isCompleted = false),
+                    Lesson(id = "3","ПРИВЫЧКИ БОГАТЫХ", isLocked = true,isCompleted = false),
+                    Lesson(id = "4","Как вырасти в доходе?", isLocked = true,isCompleted = false),
+                    Lesson(id = "5","Цели", isLocked = true,isCompleted = false),
+                    Lesson(id = "6","Время", isLocked = true,isCompleted = false),
+                    Lesson(id = "7","Ресурсы", isLocked = true,isCompleted = false))
             ),
             Course(
                 id = "2",
@@ -93,7 +102,6 @@ class BalanceViewModel : ViewModel() {
         )
     )
     fun getCourseById(courseId: String): Course? {
-        // Используем .find, который возвращает первый найденный элемент или null
         return _allCourses.value?.find { it.id == courseId }
     }
 
@@ -114,5 +122,42 @@ class BalanceViewModel : ViewModel() {
             if (it.id == courseId) it.copy(isStarted = true) else it
         }
         _allCourses.value = currentList
+    }
+    fun unlockAllLessons(courseId: String) {
+        val courses = _allCourses.value.toMutableList()
+        val index = courses.indexOfFirst { it.id == courseId }
+        if (index != -1) {
+            val course = courses[index]
+            // Создаем новый список уроков, где все isLocked = false
+            val newLessons = course.lessons.map { it.copy(isLocked = false) }
+            courses[index] = course.copy(lessons = newLessons)
+            _allCourses.value = courses // <-- ЭТО САМОЕ ВАЖНОЕ
+        }
+    }
+
+    fun updateLessonCompletion(courseId: String, lessonId: String, isCompleted: Boolean) {
+        // 1. Получаем текущий список курсов
+        val currentCourses = _allCourses.value?.toMutableList() ?: return
+
+        // 2. Ищем нужный курс
+        val courseIndex = currentCourses.indexOfFirst { it.id == courseId }
+        if (courseIndex != -1) {
+            val course = currentCourses[courseIndex]
+
+            // 3. Ищем урок внутри курса и обновляем его
+            val updatedLessons = course.lessons.map { lesson ->
+                if (lesson.id == lessonId) {
+                    lesson.copy(isCompleted = isCompleted)
+                } else {
+                    lesson
+                }
+            }
+
+            // 4. Обновляем курс в списке
+            currentCourses[courseIndex] = course.copy(lessons = updatedLessons)
+
+            // 5. Пушим обновленные данные в StateFlow/LiveData
+            _allCourses.value = currentCourses
+        }
     }
 }
