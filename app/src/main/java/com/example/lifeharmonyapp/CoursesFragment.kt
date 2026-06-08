@@ -1,14 +1,10 @@
 package com.example.lifeharmonyapp.com.example.lifeharmonyapp
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
 import com.example.lifeharmonyapp.BalanceViewModel
 import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.data.model.Course
@@ -16,112 +12,84 @@ import com.example.lifeharmonyapp.databinding.FragmentCoursesListBinding
 import com.example.lifeharmonyapp.ui.adapter.CourseAdapter
 import com.google.android.material.tabs.TabLayout
 
-class CoursesFragment : Fragment() {
+class CoursesFragment : Fragment(R.layout.fragment_courses_list) {
 
     private var _binding: FragmentCoursesListBinding? = null
     private val binding get() = _binding!!
 
     private val viewModel: BalanceViewModel by activityViewModels()
 
-    private lateinit var courseAdapter: CourseAdapter
+    private var currentSphereName: String = ""
 
-    private var currentSphereName: String = "ЛИЧНОСТНЫЙ РОСТ"
-
-    private var currentTabPosition = 0
-
+    private lateinit var mainAdapter: CourseAdapter
+    private lateinit var startedAdapter: CourseAdapter
+    private lateinit var completedAdapter: CourseAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         arguments?.getString("sphere_name")?.let {
             currentSphereName = it
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentCoursesListBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentCoursesListBinding.bind(view)
 
-        binding.tvSphereTitle.text = "КУРСЫ"
+        // Инициализация адаптеров
+        mainAdapter = CourseAdapter(emptyList()) { navigateToDetails(it) }
+        startedAdapter = CourseAdapter(emptyList()) { navigateToDetails(it) }
+        completedAdapter = CourseAdapter(emptyList()) { navigateToDetails(it) }
 
-        setupRecyclerView()
-        setupTabLayout()
-        setupSearchView()
-
-        binding.btnBack.setOnClickListener {
-            parentFragmentManager.popBackStack()
-        }
-
-        loadAndFilterData()
+        binding.rvCourses.adapter = mainAdapter
+        binding.rvStarted.adapter = startedAdapter
+        binding.rvCompleted.adapter = completedAdapter
 
 
-    }
-
-    private fun setupRecyclerView() {
-        courseAdapter = CourseAdapter(emptyList()) { selectedCourse ->
-            val bundle = Bundle().apply {
-                putString("COURSE_ID", selectedCourse.id)
-            }
-            // Переход на экран деталей курса
-            findNavController().navigate(
-                R.id.action_coursesFragment_to_courseDetailsFragment,
-                bundle
-            )
-        }
-
-        binding.rvCourses.apply {
-            layoutManager = GridLayoutManager(requireContext(), 2)
-            adapter = courseAdapter
-            setHasFixedSize(true)
-        }
-    }
-
-    private fun setupTabLayout() {
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
-                tab?.let {
-                    currentTabPosition = it.position
-                    loadAndFilterData()
-                }
+                updateVisibility(tab?.position ?: 0)
+                loadData()
             }
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
+
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+
+        loadData()
     }
 
-    private fun setupSearchView() {
-        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean = false
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                loadAndFilterData(newText.orEmpty())
-                return true
-            }
-        })
+    private fun updateVisibility(pos: Int) {
+        val isMyCourses = pos == 1
+        binding.rvCourses.visibility = if (isMyCourses) View.GONE else View.VISIBLE
+        binding.containerMyCourses.visibility = if (isMyCourses) View.VISIBLE else View.GONE
     }
 
-    private fun loadAndFilterData(query: String = binding.searchView.query.toString()) {
-        val coursesFromVm = viewModel.getApprovedCoursesForSphere(currentSphereName)
-
-        var filteredList = when (currentTabPosition) {
-            0 -> coursesFromVm.filter { !it.isStarted }
-            1 -> coursesFromVm.filter { it.isStarted }
-            else -> coursesFromVm
+    private fun loadData() {
+        val allCourses = viewModel.getApprovedCoursesForSphere(currentSphereName)
+        allCourses.forEach {
+            android.util.Log.d("COURSE_STATUS", "Курс: ${it.title}, Начат: ${it.isStarted}, Пройден: ${it.isCompleted}")
         }
 
-        if (query.isNotEmpty()) {
-            filteredList = filteredList.filter { it.title.contains(query, ignoreCase = true) }
-        }
+        if (binding.tabLayout.selectedTabPosition == 0) {
+            mainAdapter.updateData(allCourses)
+        } else {
+            val started = allCourses.filter { it.isStarted && !it.isCompleted }
+            val completed = allCourses.filter { it.isCompleted }
 
-        courseAdapter.updateData(filteredList)
+            android.util.Log.d("DEBUG_COUNTS", "Начатых: ${started.size}, Пройденных: ${completed.size}")
+
+            startedAdapter.updateData(started)
+            completedAdapter.updateData(completed)
+        }
+    }
+
+    private fun navigateToDetails(course: Course) {
+        val bundle = Bundle().apply {
+            putString("COURSE_ID", course.id)
+        }
+        findNavController().navigate(R.id.action_coursesFragment_to_courseDetailsFragment, bundle)
     }
 
     override fun onDestroyView() {

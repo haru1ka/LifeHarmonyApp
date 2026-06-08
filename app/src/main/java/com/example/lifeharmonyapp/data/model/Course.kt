@@ -24,4 +24,7 @@ data class Course(
     val listImageResId: Int,
     val detailImageResId: Int,
     val lessons: List<Lesson> = emptyList()
-) : Parcelable
+
+) : Parcelable{val isCompleted: Boolean
+    get() = lessons.isNotEmpty() && lessons.all { it.isCompleted }}
+
