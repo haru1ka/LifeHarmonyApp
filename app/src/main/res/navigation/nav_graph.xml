@@ -260,7 +260,16 @@
         android:id="@+id/courseLessonsFragment"
         android:name="com.example.lifeharmonyapp.ui.lessons.CourseLessonsFragment"
         android:label="CourseLessonsFragment"
-        tools:layout="@layout/fragment_course_lessons"/>
+        tools:layout="@layout/fragment_course_lessons">
+        <action
+            android:id="@+id/action_courseLessonsFragment_to_lessonDetailFragment"
+            app:destination="@id/lessonDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/lessonDetailFragment"
+        android:name="com.example.lifeharmonyapp.LessonDetailFragment"
+        android:label="LessonDetailFragment"
+        tools:layout="@layout/fragment_lesson_detail"/>
 
 
 </navigation>

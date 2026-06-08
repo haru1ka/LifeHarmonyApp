@@ -9,7 +9,7 @@ import com.example.lifeharmonyapp.data.model.Lesson
 import com.example.lifeharmonyapp.databinding.ItemLessonBinding
 
 class LessonAdapter(
-    private val lessons: List<Lesson>,
+    private var lessons: List<Lesson>,
     private val onLessonClick: (Lesson) -> Unit,
     private val onToggleComplete: (Lesson) -> Unit
 ) : RecyclerView.Adapter<LessonAdapter.LessonViewHolder>() {
@@ -52,6 +52,10 @@ class LessonAdapter(
                 }
             }
         }
+    }
+    fun updateLessons(newLessons: List<Lesson>) {
+        this.lessons = newLessons // Убедитесь, что lessons - это var, а не val
+        notifyDataSetChanged()
     }
 
     override fun getItemCount(): Int = lessons.size

@@ -1,6 +1,8 @@
 package com.example.lifeharmonyapp
 
 import androidx.lifecycle.ViewModel
+import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.LessonBlock
+import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.LessonDetail
 import com.example.lifeharmonyapp.data.model.Course
 import com.example.lifeharmonyapp.data.model.Lesson
 
@@ -101,6 +103,39 @@ class BalanceViewModel : ViewModel() {
 
         )
     )
+
+    fun getLessonDetail(lessonId: String): LessonDetail {
+        return when(lessonId) {
+            "1" -> LessonDetail(
+                id = "1",
+                title = "ЗАКОН ДЕНЕГ",
+                blocks = listOf(LessonBlock.Text("00:00 — Введение \n" +
+                        "Как наилучшим образом изучать этот урок: подготовить конспект, выписывать пункты, думать о вреде игнорирования и пользе выполнения, планировать конкретные действия.\n" +
+                        "\n" +
+                        "(01:30-04:30) Блок 1: Закон ответственности)\n" +
+                        "(04:30-07:00) Блок 2: Закон ценности\n" +
+                        "(07:00-09:30) Блок 3: Закон остатка\n" +
+                        "(09:30-12:00) Блок 4: Закон окружения\n" +
+                        "(12:00-14:00) Блок 5: Закон действия")),
+                homework = "Пропиши, где ты безответственно относишься к жизни. \n" +
+                        "Пропиши, откуда тебе нужно забрать ответсвенность. И возьми ответственность в свои руки."
+            )
+
+            "2" -> LessonDetail(
+                id = "2",
+                title = "Кто такой бедный человек?",
+                blocks = listOf(LessonBlock.Text("Контент урока 2")),
+                homework = "-"
+            )
+
+            else -> LessonDetail(
+                id = lessonId,
+                title = "Урок №$lessonId",
+                blocks = emptyList(),
+                homework = "-"
+            )
+        }
+    }
     fun getCourseById(courseId: String): Course? {
         return _allCourses.value?.find { it.id == courseId }
     }
@@ -128,18 +163,15 @@ class BalanceViewModel : ViewModel() {
         val index = courses.indexOfFirst { it.id == courseId }
         if (index != -1) {
             val course = courses[index]
-            // Создаем новый список уроков, где все isLocked = false
             val newLessons = course.lessons.map { it.copy(isLocked = false) }
             courses[index] = course.copy(lessons = newLessons)
-            _allCourses.value = courses // <-- ЭТО САМОЕ ВАЖНОЕ
+            _allCourses.value = courses
         }
     }
 
     fun updateLessonCompletion(courseId: String, lessonId: String, isCompleted: Boolean) {
-        // 1. Получаем текущий список курсов
         val currentCourses = _allCourses.value?.toMutableList() ?: return
 
-        // 2. Ищем нужный курс
         val courseIndex = currentCourses.indexOfFirst { it.id == courseId }
         if (courseIndex != -1) {
             val course = currentCourses[courseIndex]
@@ -153,10 +185,8 @@ class BalanceViewModel : ViewModel() {
                 }
             }
 
-            // 4. Обновляем курс в списке
             currentCourses[courseIndex] = course.copy(lessons = updatedLessons)
 
-            // 5. Пушим обновленные данные в StateFlow/LiveData
             _allCourses.value = currentCourses
         }
     }
