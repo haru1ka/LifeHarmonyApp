@@ -1,4 +1,4 @@
-package com.example.lifeharmonyapp // Убедитесь, что пакет верный
+package com.example.lifeharmonyapp
 
 import android.os.Bundle
 import android.view.View

@@ -67,6 +67,8 @@ class BalanceViewModel : ViewModel() {
                 sphereType = "ЛИЧНОСТНЫЙ РОСТ",
                 imageResId = R.drawable.sfera18,
                 isApproved = true,
+                listImageResId = R.drawable.course_1_list,
+                detailImageResId = R.drawable.course_1_detail,
                 lessons = listOf(
                     Lesson(id = "1","ЗАКОН ДЕНЕГ", isLocked = false, isCompleted = false),
                     Lesson(id = "2","Кто такой бедный человек?", isLocked = true,isCompleted = false),
@@ -82,7 +84,9 @@ class BalanceViewModel : ViewModel() {
                 description = "...",
                 sphereType = "ОТНОШЕНИЯ",
                 imageResId = R.drawable.sfera18,
-                isApproved = false
+                isApproved = false,
+                listImageResId = R.drawable.course_1_list,
+                detailImageResId = R.drawable.course_1_detail
             ),
             Course(
                 id = "3",
@@ -90,7 +94,9 @@ class BalanceViewModel : ViewModel() {
                 description = "Углубленный курс по проработке внутренних блоков и достижению целей...",
                 sphereType = "ЗДОРОВЬЕ",
                 imageResId = R.drawable.sfera18,
-                isApproved = true
+                isApproved = true,
+                listImageResId = R.drawable.course_1_list,
+                detailImageResId = R.drawable.course_1_detail
             ),
             Course(
                 id = "4",
@@ -98,7 +104,9 @@ class BalanceViewModel : ViewModel() {
                 description = "Углубленный курс по проработке внутренних блоков и достижению целей...",
                 sphereType = "ЛИЧНОСТНЫЙ РОСТ",
                 imageResId = R.drawable.sfera18,
-                isApproved = true
+                isApproved = true,
+                listImageResId = R.drawable.course_1_list,
+                detailImageResId = R.drawable.course_1_detail
             )
 
         )

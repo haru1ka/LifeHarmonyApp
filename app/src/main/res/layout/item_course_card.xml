@@ -7,7 +7,7 @@
     android:layout_margin="6dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
-    app:strokeColor="#D7C4B7"
+    app:strokeColor="@color/brown"
     app:strokeWidth="1dp"
     app:cardBackgroundColor="#FAF8F6">
 
@@ -20,8 +20,8 @@
             android:id="@+id/ivCourseImage"
             android:layout_width="match_parent"
             android:layout_height="140dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/sfera18" />
+            android:scaleType="centerInside"
+            android:src="@drawable/course_1_list" />
 
         <TextView
             android:id="@+id/tvCourseTitle"
@@ -32,9 +32,10 @@
             android:paddingHorizontal="8dp"
             android:gravity="center"
             android:text="МАТЕРИАЛИЗАЦИЯ"
-            android:textColor="#8A6E59"
+            android:textAllCaps="true"
+            android:textColor="@color/brown"
             android:textSize="12sp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/zen_old_mincho_semi_bold"
             android:letterSpacing="0.05" />
 
     </LinearLayout>

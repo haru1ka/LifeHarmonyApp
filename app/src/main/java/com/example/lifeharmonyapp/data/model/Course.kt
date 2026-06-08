@@ -21,5 +21,7 @@ data class Course(
     val videoUrl: String = "",
     val isApproved: Boolean = false,
     var isStarted: Boolean = false,
+    val listImageResId: Int,
+    val detailImageResId: Int,
     val lessons: List<Lesson> = emptyList()
 ) : Parcelable

@@ -23,6 +23,8 @@ class CourseAdapter(
         holder.binding.apply {
             tvCourseTitle.text = course.title
 
+            ivCourseImage.setImageResource(course.listImageResId)
+
             root.setOnClickListener { onCourseClick(course) }
         }
     }

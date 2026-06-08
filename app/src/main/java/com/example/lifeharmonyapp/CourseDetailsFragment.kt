@@ -25,7 +25,8 @@ class CourseDetailsFragment : Fragment(R.layout.fragment_course_details) {
             binding.tvTitle.text = it.title
             binding.tvDescription.text = it.description
             //binding.tvDescription.setLineSpacing(0f, 1.2f)
-            binding.ivCourseImage.setImageResource(it.imageResId ?: R.drawable.placeholder_image)
+            val imageToLoad = if (it.detailImageResId != 0) it.detailImageResId else (it.imageResId ?: R.drawable.placeholder_image)
+            binding.ivCourseImage.setImageResource(imageToLoad)
         }
 
         binding.btnBack.setOnClickListener {
