@@ -1,3 +1,5 @@
+// ЭКРАН СФЕРЫ «ОТНОШЕНИЯ»: детальное отображение текущей оценки категории с помощью кругового прогресс-бара и линейки из 10 иконок-индикаторов.
+
 package com.example.lifeharmonyapp.ui.relationships
 
 import android.graphics.Color

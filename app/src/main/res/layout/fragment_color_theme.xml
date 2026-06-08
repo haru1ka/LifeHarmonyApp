@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ЭКРАН НАСТРОЕК ТЕМЫ ОФОРМЛЕНИЯ: предоставляет выбор между Светлой, Тёмной и Системной цветовыми темами приложения в виде списка внутри карточки с индикаторами-галками -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -1,3 +1,4 @@
+// ЭКРАН СФЕРЫ «КАРЬЕРА»: детальный просмотр оценки сферы с визуальной линейкой из 10 закрашенных иконок-индикаторов
 package com.example.lifeharmonyapp.ui.career
 
 import android.graphics.Color

@@ -1,3 +1,5 @@
+// ЭКРАН СМЕНЫ ПАРОЛЯ: проверяет старый пароль по ID юзера из SharedPreferences, валидирует новые поля и перезаписывает пароль в Room.
+
 package com.example.lifeharmonyapp
 
 import android.content.Context

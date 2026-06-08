@@ -1,3 +1,5 @@
+// ЭКРАН ПОШАГОВОГО ТЕСТА: управляет последовательной оценкой сфер жизни, динамически обновляя размер секторов на BalanceWheelView через ползунок Slider
+
 package com.example.lifeharmonyapp
 import android.os.Bundle
 import android.view.View

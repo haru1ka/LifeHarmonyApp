@@ -1,3 +1,6 @@
+// ЭКРАН ВЕРИФИКАЦИИ ПОЧТЫ: валидирует длину кода (6 символов) и обновляет статус активации пользователя (isVerified = 1) в базе данных Room по его email.
+
+
 package com.example.lifeharmonyapp
 
 import android.os.Bundle

@@ -1,3 +1,5 @@
+// ЭКРАН КУРСОВ: отображает курсы для конкретной сферы жизни в виде сетки, фильтрует их по вкладкам (Новые/В процессе) и поддерживает текстовый поиск
+
 package com.example.lifeharmonyapp.com.example.lifeharmonyapp
 
 import android.os.Bundle

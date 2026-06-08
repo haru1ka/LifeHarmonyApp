@@ -1,3 +1,5 @@
+// ЭКРАН АВТОРИЗАЦИИ: проверяет email и пароль через Room, сохраняет ID активного пользователя в SharedPreferences для сессии и перенаправляет на Home или верификацию
+
 package com.example.lifeharmonyapp
 
 import android.content.Context // Добавили импорт

@@ -1,3 +1,4 @@
+// ЭКРАН ПРОГРЕССА ЧЕЛЛЕНДЖА: выводит сетку из 30 дней (GridLayout), считает оставшиеся дни и управляет переходом в плеер или на главный экран.
 package com.example.lifeharmonyapp.data
 
 import android.os.Bundle

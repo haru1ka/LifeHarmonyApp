@@ -1,3 +1,4 @@
+// ЭКРАН ЗАПРОСА ВОССТАНОВЛЕНИЯ: проверяет формат email через Regex (Patterns), ищет его в Room и при совпадении переводит на ввод проверочного кода
 package com.example.lifeharmonyapp
 
 import android.os.Bundle

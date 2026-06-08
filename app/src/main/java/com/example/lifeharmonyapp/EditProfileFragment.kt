@@ -1,3 +1,5 @@
+// ЭКРАН РЕДАКТИРОВАНИЯ ПРОФИЛЯ: загружает текущие данные юзера из Room в поля ввода (включая Spinner стран) и обновляет профиль в БД при сохранении
+
 package com.example.lifeharmonyapp
 
 import android.content.Context

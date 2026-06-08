@@ -1,3 +1,4 @@
+// ГЛАВНАЯ АКТИВИТИ: управляет Jetpack Navigation, связывает фрагменты с BottomNavigationView и контролирует видимость и подсветку нижнего меню
 package com.example.lifeharmonyapp
 
 import android.os.Bundle

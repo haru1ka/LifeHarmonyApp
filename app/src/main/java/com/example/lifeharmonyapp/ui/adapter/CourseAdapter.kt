@@ -1,3 +1,4 @@
+// АДАПТЕР СПИСКА КУРСОВ: связывает данные курсов с XML-карточкой (item_course_card) для отображения в RecyclerView
 package com.example.lifeharmonyapp.ui.adapter
 
 import android.view.LayoutInflater

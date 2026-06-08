@@ -1,3 +1,5 @@
+// ЭКРАН СФЕРЫ «ЗДОРОВЬЕ»: детальный просмотр оценки с линейкой индикаторов и переходом на список курсов по здоровью с передачей темы в Bundle
+
 package com.example.lifeharmonyapp.ui.health
 
 import android.graphics.Color

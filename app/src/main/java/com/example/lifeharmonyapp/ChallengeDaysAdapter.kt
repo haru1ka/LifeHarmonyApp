@@ -1,3 +1,4 @@
+// АДАПТЕР ДНЕЙ ЧЕЛЛЕНДЖА: связывает список дней с макетом (item_challenge_day), переключает галочки выполнения по клику и обновляет общий счетчик прогресса
 package com.example.lifeharmonyapp.data
 
 import android.view.LayoutInflater

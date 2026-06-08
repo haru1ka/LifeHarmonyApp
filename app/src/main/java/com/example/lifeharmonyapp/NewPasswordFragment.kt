@@ -1,3 +1,4 @@
+// ЭКРАН СБРОСА ПАРОЛЯ: валидирует совпадение новых паролей «на лету» (TextWatcher) и обновляет пароль в Room по email из аргументов
 package com.example.lifeharmonyapp
 
 import android.os.Bundle

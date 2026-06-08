@@ -1,3 +1,4 @@
+// КАСТОМНАЯ ВЬЮХА КОЛЕСА БАЛАНСА: вручную рисует сектора на Canvas, меняет их размер от оценки и определяет клики по сферам через тригонометрию
 package com.example.lifeharmonyapp
 
 import android.content.Context

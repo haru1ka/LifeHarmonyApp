@@ -1,3 +1,5 @@
+// ЭКРАН СФЕРЫ «ЛИЧНОСТНЫЙ РОСТ»: отображает текущий балл категории с линейкой индикаторов и открывает список соответствующих курсов через Bundle
+
 package com.example.lifeharmonyapp.ui.personalgrowth
 
 import android.graphics.Color

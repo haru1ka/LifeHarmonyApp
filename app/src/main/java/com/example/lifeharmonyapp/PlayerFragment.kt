@@ -1,3 +1,5 @@
+// ЭКРАН ПЛЕЕРА: воспроизводит аудиопрактики челленджа из res/raw, управляет перемоткой (±10с), синхронизирует SeekBar через Handler и освобождает ресурсы при закрытии
+
 package com.example.lifeharmonyapp
 
 import android.media.MediaPlayer

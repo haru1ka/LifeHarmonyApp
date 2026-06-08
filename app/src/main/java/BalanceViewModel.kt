@@ -1,3 +1,4 @@
+// VIEWMODEL КОЛЕСА И КУРСОВ: центральный узел управления состоянием секторов, содержащий вопросы опросника и фильтрацию одобренных модератором курсов
 package com.example.lifeharmonyapp
 
 import androidx.lifecycle.ViewModel

@@ -1,3 +1,4 @@
+// ДИАЛОГ ОЦЕНКИ КОЛЕСА: пошаговая шторка со слайдером (от 1 до 10) и вопросами для обновления баланса всех сфер жизни
 package com.example.lifeharmonyapp
 
 import android.os.Bundle

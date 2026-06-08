@@ -1,3 +1,4 @@
+// ЭКРАН СФЕРЫ «ЯРКОСТЬ ЖИЗНИ»: детальный просмотр оценки сферы с визуальной линейкой из 10 закрашенных иконок-индикаторов
 package com.example.lifeharmonyapp.ui.brignessLife
 
 import android.graphics.Color

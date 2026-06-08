@@ -1,3 +1,5 @@
+// ЭКРАН ПРОФИЛЯ: отображает данные текущего юзера из Room, обновляет их в onResume после редактирования и служит хабом для переходов в настройки.
+
 package com.example.lifeharmonyapp
 
 import android.content.Context

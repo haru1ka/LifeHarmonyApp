@@ -1,3 +1,5 @@
+// ЭКРАН ПРОВЕРКИ КОДА СБРОСА: активирует кнопку при вводе 6-значного кода (TextWatcher) и транзитом пробрасывает email в Bundle на экран установки нового пароля
+
 package com.example.lifeharmonyapp
 
 import android.os.Bundle

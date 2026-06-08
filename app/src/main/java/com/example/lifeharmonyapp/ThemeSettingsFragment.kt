@@ -1,3 +1,5 @@
+// НАСТРОЙКИ ТЕМЫ: управляет переключением светлой/тёмной/системной темы через AppCompatDelegate и сохраняет выбор в SharedPreferences
+
 package com.example.lifeharmonyapp
 
 import android.content.Context

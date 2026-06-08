@@ -1,3 +1,5 @@
+// АДАПТЕР КАРТИНОК ЖЕЛАНИЙ: управляет RecyclerView для выбора обложки карточки, резервируя нулевую ячейку под загрузку кастомного фото из галереи
+
 package com.example.lifeharmonyapp
 
 import android.net.Uri

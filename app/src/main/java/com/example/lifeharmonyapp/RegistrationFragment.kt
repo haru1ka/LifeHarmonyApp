@@ -1,3 +1,5 @@
+// ЭКРАН РЕГИСТРАЦИИ: проверяет совпадение паролей при вводе (TextWatcher), сохраняет нового User в Room с проверкой уникальности email и открывает верификацию
+
 package com.example.lifeharmonyapp
 
 import android.content.Context

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ЭКРАН ДЕТАЛИЗАЦИИ СФЕРЫ (ЯРКОСТЬ ЖИЗНИ): детальная статистика категории, горизонтальный ряд иконок-индикаторов и карточки КУРСЫ, МЕДИТАЦИИ, МЕДИА -->
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

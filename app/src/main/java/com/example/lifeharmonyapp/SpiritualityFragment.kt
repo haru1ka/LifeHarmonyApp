@@ -1,3 +1,5 @@
+// ЭКРАН СФЕРЫ «ДУХОВНОСТЬ»: визуализирует текущую оценку сектора через круговой индикатор и линейку иконок, подтягивая данные из общей BalanceViewModel
+
 package com.example.lifeharmonyapp.ui.spirituality
 
 import android.graphics.Color
