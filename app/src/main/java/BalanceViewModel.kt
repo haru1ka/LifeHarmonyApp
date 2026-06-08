@@ -100,12 +100,12 @@ class BalanceViewModel : ViewModel() {
             ),
             Course(
                 id = "4",
-                title = "Материализация",
-                description = "Углубленный курс по проработке внутренних блоков и достижению целей...",
+                title = "Рефрейминг",
+                description = "-",
                 sphereType = "ЛИЧНОСТНЫЙ РОСТ",
                 imageResId = R.drawable.sfera18,
                 isApproved = true,
-                listImageResId = R.drawable.course_1_list,
+                listImageResId = R.drawable.course_2_list,
                 detailImageResId = R.drawable.course_1_detail
             )
 

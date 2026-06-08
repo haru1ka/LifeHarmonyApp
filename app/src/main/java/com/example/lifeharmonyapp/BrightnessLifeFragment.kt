@@ -76,6 +76,12 @@ class BrightnessLifeFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
+        binding.cardCourses.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("sphere_name", "ЯРКОСТЬ ЖИЗНИ")
+            }
+            findNavController().navigate(R.id.action_global_coursesFragment, bundle)
+        }
     }
 
 
