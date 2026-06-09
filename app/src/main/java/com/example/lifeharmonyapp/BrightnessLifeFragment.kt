@@ -1,4 +1,5 @@
 // ЭКРАН СФЕРЫ «ЯРКОСТЬ ЖИЗНИ»: детальный просмотр оценки сферы с визуальной линейкой из 10 закрашенных иконок-индикаторов
+
 package com.example.lifeharmonyapp.ui.brignessLife
 
 import android.graphics.Color
@@ -77,8 +78,21 @@ class BrightnessLifeFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
-    }
 
+        // ДОБАВЛЕНА ЛОГИКА СОХРАНЕНИЯ:
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                // 1. Обновляем визуальное отображение
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+
+                // 2. Отправляем в базу данных
+                viewModel.saveScore("ЯРКОСТЬ ЖИЗНИ", newScore)
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

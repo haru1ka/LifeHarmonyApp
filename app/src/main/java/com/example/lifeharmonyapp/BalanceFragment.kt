@@ -1,10 +1,3 @@
-// КОММЕНТАРИЙ
-// Главный экран вкладки «Баланс». Отвечает за:
-// 1. Отображение интерактивного Колеса баланса (wheelView) и расчет среднего балла.
-// 2. Обработку кликов по секторам колеса и динамическое обновление UI (тексты, прогресс-бары).
-// 3. Вызов Bottom Sheet диалога (ScoreBottomSheetFragment) для изменения оценок сфер.
-// 4. Навигацию на отдельные экраны детальной информации по сферам (Здоровье, Карьера и т.д.)
-//    с передачей текущего балла через Bundle.
 package com.example.lifeharmonyapp.ui.balance
 
 import android.os.Bundle
@@ -29,6 +22,13 @@ class BalanceFragment : Fragment(R.layout.fragment_balance) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentBalanceBinding.bind(view)
+
+        // ЗАГРУЗКА ДАННЫХ ИЗ БАЗЫ ПРИ СТАРТЕ
+        viewModel.loadScoresFromDb {
+            binding.wheelView.sectors = viewModel.sectorsList.toMutableList()
+            binding.wheelView.invalidate()
+            updateUi(binding.wheelView.currentActiveIndex)
+        }
 
         binding.wheelView.sectors = viewModel.sectorsList.toMutableList()
 
@@ -67,10 +67,15 @@ class BalanceFragment : Fragment(R.layout.fragment_balance) {
 
         binding.btnUpdateWheel.setOnClickListener {
             val sheet = ScoreBottomSheetFragment(binding.wheelView.sectors) { updatedSectors ->
-                viewModel.sectorsList = updatedSectors
+                viewModel.sectorsList = updatedSectors.toMutableList()
+
                 binding.wheelView.sectors = updatedSectors.toMutableList()
                 binding.wheelView.invalidate()
                 updateUi(binding.wheelView.currentActiveIndex)
+
+                updatedSectors.forEach { sector ->
+                    viewModel.saveScore(sector.title, sector.score)
+                }
             }
             sheet.show(parentFragmentManager, "FullUpdate")
         }

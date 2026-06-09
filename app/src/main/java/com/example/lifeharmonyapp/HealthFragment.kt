@@ -1,5 +1,3 @@
-// ЭКРАН СФЕРЫ «ЗДОРОВЬЕ»: детальный просмотр оценки с линейкой индикаторов и переходом на список курсов по здоровью с передачей темы в Bundle
-
 package com.example.lifeharmonyapp.ui.health
 
 import android.graphics.Color
@@ -78,11 +76,25 @@ class HealthFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
+
         binding.cardCourses.setOnClickListener {
             val bundle = Bundle().apply {
                 putString("sphere_name", "ЗДОРОВЬЕ")
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
+        }
+
+        // ЛОГИКА СОХРАНЕНИЯ ДЛЯ ЗДОРОВЬЯ
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+
+                // Сохраняем в базу данных
+                viewModel.saveScore("ЗДОРОВЬЕ", newScore)
+            }
         }
     }
 

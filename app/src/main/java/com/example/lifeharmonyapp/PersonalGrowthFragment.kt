@@ -78,15 +78,27 @@ class PersonalGrowthFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
+
         binding.cardCourses.setOnClickListener {
             val bundle = Bundle().apply {
                 putString("sphere_name", "ЛИЧНОСТНЫЙ РОСТ")
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
+
+        // ЛОГИКА СОХРАНЕНИЯ ДЛЯ ЛИЧНОСТНОГО РОСТА
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+
+                // Сохраняем в базу данных
+                viewModel.saveScore("ЛИЧНОСТНЫЙ РОСТ", newScore)
+            }
+        }
     }
-
-
 
     override fun onDestroyView() {
         super.onDestroyView()

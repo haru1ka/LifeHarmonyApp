@@ -77,8 +77,20 @@ class CareerFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
-    }
 
+        // ЛОГИКА СОХРАНЕНИЯ ДЛЯ КАРЬЕРЫ
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+
+                // Сохраняем в базу данных
+                viewModel.saveScore("КАРЬЕРА", newScore)
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

@@ -1,12 +1,20 @@
-// VIEWMODEL КОЛЕСА И КУРСОВ: центральный узел управления состоянием секторов, содержащий вопросы опросника и фильтрацию одобренных модератором курсов
 package com.example.lifeharmonyapp
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import com.example.lifeharmonyapp.data.AppDatabase
 import com.example.lifeharmonyapp.data.model.Course
+import com.example.lifeharmonyapp.data.model.WheelScore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
-class BalanceViewModel : ViewModel() {
+class BalanceViewModel(application: Application) : AndroidViewModel(application) {
 
-    var sectorsList: List<Sector> = mutableListOf(
+    private val wheelDao = AppDatabase.getDatabase(application).wheelDao()
+
+    var sectorsList: MutableList<Sector> = mutableListOf(
         Sector("ОТНОШЕНИЯ", listOf("Насколько ваши текущие отношения (с партнером, семьей, друзьями) соответствуют тому уровню глубины и поддержки, \n" +
                 "о котором вы мечтаете? \n" +
                 "Вы больше вкладываете в отношения, чем получаете, или чувствуете гармоничный баланс?\n" +
@@ -32,7 +40,7 @@ class BalanceViewModel : ViewModel() {
                 "Если бы вам остался жить один месяц, что бы вы добавили \n" +
                 "в свою жизнь прямо сегодня?\n" +
                 "\n" +
-                "\n"), "Это сфера, отвечающая за насыщенность существования впечатлениями, эмоциями и ощущением полноты бытия. Она наполняет повседневность красками через новые впечатления, путешествия, творчество и моменты, от которых захватывает дух. Эта область тесно связана с умением замечать прекрасное в мелочах, выходить из рутины и позволять себе спонтанность. Именно яркость превращает череду событий в интересную историю, даря человеку чувство, что он живет не зря.", 7, 90f, R.drawable.ic_plane,iconWidthDp = 25, iconHeightDp = 28),
+                "\n"), "Это сфера, отвечающая за насыщенность существования впечатлениями, эмоциями и ощущением полноты бытия. Она наполняет повседневность красками через новые впечатления, путешествия, творчество и моменты, от которых захватывает дух. Эта область тесно связана с умением замечать прекрасное в мелочах, выходить из рутины и позволять себе спонтанность. Именно яркость превращает череду событий в интересную историю, даря человеку чувство, что он живет не зря.", 7, 90f, R.drawable.ic_plane,iconWidthDp = 25, iconHeightDp = 28),
         Sector("КАРЬЕРА", listOf("Ваша работа забирает у вас силы или дает энергии?\n" +
                 "Если убрать зарплату, занимались бы ты этим хотя бы месяц просто так?\n" +
                 "Ты гордишься тем, чем занимаешься, когда рассказываешь об этом другим?\n" +
@@ -42,9 +50,10 @@ class BalanceViewModel : ViewModel() {
                 "Когда вы в последний раз проходили профилактический чекап \n" +
                 "и знаешь ли ты свои актуальные показатели? \n" +
                 "Какие сигналы своего тела ты регулярно игнорируешь?\n" +
-                "Сколько дней за последний месяц вы чувствовали себя  бодрым и полным сил?\n"), "Включает в себя физическое, ментальное, эмоциональное благополучие человека. Ее основу составляют регулярная физическая активность, сбалансированное питание и полноценный отдых для восстановления организма. Это профилактика заболеваний, управление стрессом и внимательное отношение к сигналам собственного тела. Инвестиции в эту сферу являются фундаментом для высокого качества жизни и реализации потенциала во всех остальных областях.", 7, 210f, R.drawable.ic_fitnes,iconWidthDp = 22, iconHeightDp = 32))
-    //В будущем БД
-    private val _allCourses = androidx.lifecycle.MutableLiveData<List<Course>>(
+                "Сколько дней за последний месяц вы чувствовали себя  бодрым и полным сил?\n"), "Включает в себя физическое, ментальное, эмоциональное благополучие человека. Ее основу составляют регулярная физическая активность, сбалансированное питание и полноценный отдых для восстановления организма. Это профилактика заболеваний, управление стрессом и внимательное отношение к сигналам собственного тела. Инвестиции в эту сферу являются фундаментом для высокого качества жизни и реализации потенциала во всех остальных областях.", 7, 210f, R.drawable.ic_fitnes,iconWidthDp = 22, iconHeightDp = 32)
+    )
+
+    private val _allCourses = MutableLiveData<List<Course>>(
         listOf(
             Course(
                 id = "1",
@@ -78,15 +87,31 @@ class BalanceViewModel : ViewModel() {
                 imageResId = R.drawable.sfera18,
                 isApproved = true
             )
-
         )
     )
 
-    // Модерация
+    // МЕТОДЫ СОХРАНЕНИЯ И ЗАГРУЗКИ (внизу, как ты привык)
+    fun saveScore(categoryName: String, score: Int) {
+        sectorsList.find { it.title.uppercase() == categoryName.uppercase() }?.score = score
+        viewModelScope.launch(Dispatchers.IO) {
+            wheelDao.insertScore(WheelScore(userId = 1, categoryName = categoryName, score = score, date = System.currentTimeMillis()))
+        }
+    }
+
+    fun loadScoresFromDb(onFinished: () -> Unit) {
+        viewModelScope.launch(Dispatchers.IO) {
+            // Вызываем новый метод из DAO
+            val savedScores = wheelDao.getAllScoresForUser(1)
+
+            savedScores.forEach { saved ->
+                sectorsList.find { it.title.uppercase() == saved.categoryName.uppercase() }?.score = saved.score
+            }
+            launch(Dispatchers.Main) { onFinished() }
+        }
+    }
+
     fun getApprovedCoursesForSphere(sphereName: String): List<Course> {
-        return _allCourses.value?.filter {
-            it.sphereType.uppercase() == sphereName.uppercase() && it.isApproved
-        } ?: emptyList()
+        return _allCourses.value?.filter { it.sphereType.uppercase() == sphereName.uppercase() && it.isApproved } ?: emptyList()
     }
 
     fun addNewCourseByModerator(course: Course) {
@@ -94,6 +119,7 @@ class BalanceViewModel : ViewModel() {
         currentList.add(course)
         _allCourses.value = currentList
     }
+
     fun startCourse(courseId: String) {
         val currentList = _allCourses.value?.map {
             if (it.id == courseId) it.copy(isStarted = true) else it

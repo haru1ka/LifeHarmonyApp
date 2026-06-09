@@ -3,19 +3,16 @@
 package com.example.lifeharmonyapp.ui.relationships
 
 import android.graphics.Color
-import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.core.graphics.BlendModeColorFilterCompat
 import androidx.core.graphics.BlendModeCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.BalanceViewModel
 import com.example.lifeharmonyapp.databinding.FragmentRelationshipsBinding
 
@@ -43,7 +40,6 @@ class RelationshipsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initializeProgressIcons()
-
         setupClickListeners()
 
         val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ОТНОШЕНИЯ" }?.score ?: 5
@@ -81,8 +77,20 @@ class RelationshipsFragment : Fragment() {
         binding.btnClose.setOnClickListener {
             findNavController().navigateUp()
         }
-    }
 
+        // ЛОГИКА СОХРАНЕНИЯ ДЛЯ ОТНОШЕНИЙ
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+
+                // Сохраняем в базу данных
+                viewModel.saveScore("ОТНОШЕНИЯ", newScore)
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
