@@ -1,8 +1,10 @@
 package com.example.lifeharmonyapp
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.LessonBlock
 import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.LessonDetail
+import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.Meditation
 import com.example.lifeharmonyapp.data.model.Course
 import com.example.lifeharmonyapp.data.model.Lesson
 
@@ -143,6 +145,35 @@ class BalanceViewModel : ViewModel() {
                 homework = "-"
             )
         }
+    }
+    private val _allMeditations = MutableLiveData<List<Meditation>>(
+        listOf(
+            Meditation(
+                id = "1",
+                title = "Уверенность",
+                durationMinutes = 12,
+                imageResId = R.drawable.img_player, // Убедитесь, что это Int
+                description = "Эта практика помогает мягко восстановить контакт с внутренней силой...",
+                benefits = "Голос становится тверже, а речь — увереннее.",
+                sphereType = "ЛИЧНОСТНЫЙ РОСТ"
+            ),
+            Meditation(
+                id = "2",
+                title = "Я ВСЕ МОГУ",
+                durationMinutes = 12,
+                imageResId = R.drawable.img_player, // Убедитесь, что это Int
+                description = "Эта практика помогает мягко восстановить контакт с внутренней силой...",
+                benefits = "Голос становится тверже, а речь — увереннее.",
+                sphereType = "ЛИЧНОСТНЫЙ РОСТ"
+            )
+            // ... другие медитации с тем же набором аргументов
+        )
+    )
+
+    // В BalanceViewModel.kt
+    fun getMeditationsForSphere(sphereName: String): List<Meditation> {
+        // В будущем здесь будет фильтрация из базы данных или репозитория
+        return _allMeditations.value?.filter { it.sphereType == sphereName } ?: emptyList()
     }
     fun getCourseById(courseId: String): Course? {
         return _allCourses.value?.find { it.id == courseId }

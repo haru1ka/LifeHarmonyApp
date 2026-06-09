@@ -82,6 +82,12 @@ class BrightnessLifeFragment : Fragment() {
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
+        binding.cardMeditations.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("sphere_name", "ЯРКОСТЬ ЖИЗНИТ")
+            }
+            findNavController().navigate(R.id.action_global_meditationsFragment, bundle)
+        }
     }
 
 

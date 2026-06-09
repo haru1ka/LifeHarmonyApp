@@ -270,6 +270,11 @@
         android:name="com.example.lifeharmonyapp.LessonDetailFragment"
         android:label="LessonDetailFragment"
         tools:layout="@layout/fragment_lesson_detail"/>
+    <fragment
+        android:id="@+id/meditationsFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MeditationsFragment"
+        android:label="MeditationsFragment"
+        tools:layout="@layout/fragment_meditations"/><action android:id="@+id/action_global_meditationsFragment" app:destination="@id/meditationsFragment"/>
 
 
 </navigation>
