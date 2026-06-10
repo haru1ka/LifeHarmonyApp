@@ -1,4 +1,4 @@
-package com.example.lifeharmonyapp.ui.personalgrowth
+package com.example.lifeharmonyapp.ui.relationships
 
 import android.graphics.Color
 import android.os.Bundle
@@ -6,20 +6,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.core.graphics.BlendModeColorFilterCompat
 import androidx.core.graphics.BlendModeCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.BalanceViewModel
-import com.example.lifeharmonyapp.databinding.FragmentPersonalGrowthBinding
+import com.example.lifeharmonyapp.databinding.FragmentRelationshipsBinding
 
-class PersonalGrowthFragment : Fragment() {
+class RelationshipsFragment : Fragment() {
 
-    private var _binding: FragmentPersonalGrowthBinding? = null
+    private var _binding: FragmentRelationshipsBinding? = null
     private val binding get() = _binding!!
-
     private val viewModel: BalanceViewModel by activityViewModels()
 
     private lateinit var progressIcons: List<View>
@@ -32,7 +31,7 @@ class PersonalGrowthFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentPersonalGrowthBinding.inflate(inflater, container, false)
+        _binding = FragmentRelationshipsBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -40,9 +39,10 @@ class PersonalGrowthFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initializeProgressIcons()
+
         setupClickListeners()
 
-        val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ЛИЧНОСТНЫЙ РОСТ" }?.score ?: 5
+        val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ОТНОШЕНИЯ" }?.score ?: 5
 
         updateProgressIcons(currentScore)
 
@@ -61,6 +61,7 @@ class PersonalGrowthFragment : Fragment() {
 
         progressIcons.forEachIndexed { index, view ->
             val imageView = view as? ImageView ?: return@forEachIndexed
+
             val colorToApply = if (index < score) filledColor else emptyColor
 
             val colorFilter = BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
@@ -78,18 +79,11 @@ class PersonalGrowthFragment : Fragment() {
         }
         binding.cardCourses.setOnClickListener {
             val bundle = Bundle().apply {
-                putString("sphere_name", "ЛИЧНОСТНЫЙ РОСТ")
+                putString("sphere_name", "ОТНОШЕНИЯ")
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
-        binding.cardMeditations.setOnClickListener {
-            val bundle = Bundle().apply {
-                putString("sphere_name", "ЛИЧНОСТНЫЙ РОСТ")
-            }
-            findNavController().navigate(R.id.action_global_meditationsFragment, bundle)
-        }
     }
-
 
 
     override fun onDestroyView() {

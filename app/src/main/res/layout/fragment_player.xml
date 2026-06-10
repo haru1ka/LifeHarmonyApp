@@ -29,6 +29,7 @@
         app:layout_constraintVertical_bias="0.3">
 
         <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivPlayerCover"
             android:layout_width="118dp"
             android:layout_height="118dp"
             android:layout_gravity="center"
@@ -44,6 +45,7 @@
         android:layout_marginStart="30dp"
         android:fontFamily="@font/zen_old_mincho_black"
         android:text="ПРАКТИКА ТИШИНЫ"
+        android:textAllCaps="true"
         android:textColor="@color/dark_brown"
         android:textSize="15sp"
         app:layout_constraintBottom_toTopOf="@+id/seekBar"
@@ -54,6 +56,7 @@
         android:id="@+id/tvPlayerAuthor"
         android:layout_marginTop="10dp"
         android:layout_width="wrap_content"
+        android:textAllCaps="true"
         android:layout_height="wrap_content"
         android:fontFamily="@font/zen_old_mincho_semi_bold"
         android:text="ЛЮБОВЬ АФАНАСЬЕВА"

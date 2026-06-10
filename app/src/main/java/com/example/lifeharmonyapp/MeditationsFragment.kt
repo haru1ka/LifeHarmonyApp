@@ -35,12 +35,10 @@ class MeditationsFragment : Fragment(R.layout.fragment_meditations) {
 
         setupRecyclerView()
 
-        // Обработка кнопки назад
         binding.btnBack.setOnClickListener {
             findNavController().navigateUp()
         }
 
-        // Загрузка тестовых данных (в будущем — из ViewModel/БД)
         loadMeditations()
         setupSearchView()
     }
@@ -48,7 +46,6 @@ class MeditationsFragment : Fragment(R.layout.fragment_meditations) {
     private fun setupRecyclerView() {
         meditationAdapter = MeditationAdapter(
             //onDownloadClick = { meditation ->
-                // Ваша логика скачивания
             //},
             onMeditationClick = { meditation ->
                 // Открываем BottomSheet
@@ -77,10 +74,8 @@ class MeditationsFragment : Fragment(R.layout.fragment_meditations) {
     }
 
     private fun loadMeditations() {
-        // Получаем данные из ViewModel, основываясь на сфере
         val meditations = viewModel.getMeditationsForSphere(currentSphereName)
 
-        // Передаем их в адаптер
         meditationAdapter.submitList(meditations)
     }
 

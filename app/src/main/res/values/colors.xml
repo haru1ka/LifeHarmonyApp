@@ -18,4 +18,5 @@
     <color name="text_lesson_subtitle_locked">#F6F1EB</color>
     <color name="text_number_locked">#D7D6D6</color>
     <color name="tint_lock_icon">#BDBDBD</color>
+    <color name="blue">#B0C2C9</color>
 </resources>

@@ -36,7 +36,14 @@ class LessonAdapter(
                 cvLessonRoot.setCardBackgroundColor(ContextCompat.getColor(context, R.color.bg_lesson_card_locked))
                 cvNumberBackground.setCardBackgroundColor(ContextCompat.getColor(context, R.color.bg_number_square_locked))
                 tvLessonTitle.setTextColor(ContextCompat.getColor(context, R.color.text_lesson_title_locked))
-                ivCompletionStatus.setImageResource(R.drawable.ic_lock)
+                val sizeInDp = 20
+                val density = context.resources.displayMetrics.density
+                val sizeInPx = (sizeInDp * density).toInt()
+                val params = ivCompletionStatus.layoutParams
+                params.width = sizeInPx
+                params.height = sizeInPx
+                ivCompletionStatus.layoutParams = params
+                ivCompletionStatus.setImageResource(R.drawable.ic_lock2)
                 ivCompletionStatus.setOnClickListener(null)
             } else {
                 cvLessonRoot.setCardBackgroundColor(ContextCompat.getColor(context, R.color.bg_lesson_card_unlocked))
@@ -54,7 +61,7 @@ class LessonAdapter(
         }
     }
     fun updateLessons(newLessons: List<Lesson>) {
-        this.lessons = newLessons // Убедитесь, что lessons - это var, а не val
+        this.lessons = newLessons
         notifyDataSetChanged()
     }
 

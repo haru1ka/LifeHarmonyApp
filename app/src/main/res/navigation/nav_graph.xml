@@ -172,7 +172,7 @@
 
     <fragment
         android:id="@+id/PersonalGrowthFragment"
-        android:name="com.example.lifeharmonyapp.ui.personalgrowth.PersonalGrowthFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.PersonalGrowthFragment"
         android:label="PersonalGrowthFragment"
         tools:layout="@layout/fragment_personal_growth">
 
@@ -196,7 +196,7 @@
 
     <fragment
         android:id="@+id/BrightnessLifeFragment"
-        android:name="com.example.lifeharmonyapp.ui.brignessLife.BrightnessLifeFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.BrightnessLifeFragment"
         android:label="BrightnessLifeFragment"
         tools:layout="@layout/fragment_brightness_life">
         <argument
@@ -207,7 +207,7 @@
 
     <fragment
         android:id="@+id/CareerFragment"
-        android:name="com.example.lifeharmonyapp.ui.career.CareerFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.CareerFragment"
         android:label="CareerFragment"
         tools:layout="@layout/fragment_career">
         <argument
@@ -218,7 +218,7 @@
 
     <fragment
         android:id="@+id/HealthFragment"
-        android:name="com.example.lifeharmonyapp.ui.health.HealthFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.HealthFragment"
         android:label="HealthFragment"
         tools:layout="@layout/fragment_health">
         <argument
@@ -275,6 +275,15 @@
         android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MeditationsFragment"
         android:label="MeditationsFragment"
         tools:layout="@layout/fragment_meditations"/><action android:id="@+id/action_global_meditationsFragment" app:destination="@id/meditationsFragment"/>
+    <dialog
+        android:id="@+id/meditationDetailFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MeditationDetailFragment"
+        android:label="MeditationDetailFragment"
+        tools:layout="@layout/fragment_meditation_detail">
+        <action
+            android:id="@+id/action_meditationDetailFragment_to_playerFragment"
+            app:destination="@id/playerFragment" />
+    </dialog>
 
 
 </navigation>

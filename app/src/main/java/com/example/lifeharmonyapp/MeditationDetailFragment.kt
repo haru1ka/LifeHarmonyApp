@@ -2,6 +2,8 @@ package com.example.lifeharmonyapp.com.example.lifeharmonyapp
 
 import android.os.Bundle
 import android.view.View
+import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.Meditation
@@ -13,14 +15,35 @@ class MeditationDetailFragment : BottomSheetDialogFragment(R.layout.fragment_med
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentMeditationDetailBinding.bind(view)
 
-        // Получаем объект медитации
         val meditation = arguments?.getParcelable<Meditation>("meditation_key")
 
         meditation?.let {
             binding.tvTitle.text = it.title
+            binding.tvDuration.text = "${it.durationMinutes} минут"
+            binding.ivCover.setImageResource(it.imageResId)
+            binding.tvAuthorName.text = it.authorName
+            binding.ivAuthorAvatar.setImageResource(it.authorAvatarResId)
+
+            binding.tvPlayText.text = "МЕДИТАЦИЯ «${it.title.uppercase()}»"
+
             binding.tvDescription.text = it.description
             binding.tvBenefits.text = it.benefits
-            binding.ivCover.setImageResource(it.imageResId)
+
+            // Установка слушателя нажатия ОДИН РАЗ
+            binding.btnPlay.setOnClickListener { _ ->
+                val bundle = Bundle().apply {
+                    putParcelable("meditation_key", it)
+                }
+
+                dismiss()
+
+                try {
+                    requireActivity().findNavController(R.id.nav_host_fragment)
+                        .navigate(R.id.playerFragment, bundle)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
         }
     }
 }

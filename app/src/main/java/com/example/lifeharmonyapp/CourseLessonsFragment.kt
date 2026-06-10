@@ -66,7 +66,7 @@ class CourseLessonsFragment : Fragment(R.layout.fragment_course_lessons) {
             bottomSheet.show(parentFragmentManager, "SubscriptionDialog")
         } else {
             val bundle = Bundle().apply {
-                putString("LESSON_ID", lesson.id) // Передаем ID урока
+                putString("LESSON_ID", lesson.id)
             }
             findNavController().navigate(R.id.action_courseLessonsFragment_to_lessonDetailFragment, bundle)
         }

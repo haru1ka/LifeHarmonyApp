@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.SeekBar
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.Meditation
 import com.example.lifeharmonyapp.databinding.FragmentPlayerBinding
 import java.util.concurrent.TimeUnit
 
@@ -22,8 +23,23 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentPlayerBinding.bind(view)
+        val meditation = arguments?.getParcelable<Meditation>("meditation_key")
 
-        setupMediaPlayer()
+        if (meditation != null) {
+            // Если медитация есть — используем её данные
+            binding.tvPlayerTitle.text = meditation.title
+            binding.tvPlayerAuthor.text = meditation.authorName
+            binding.ivPlayerCover.setImageResource(meditation.imageResId)
+            setupMediaPlayer(meditation.audioResId)
+        } else {
+            binding.tvPlayerTitle.text = "ПРАКТИКА ТИШИНЫ"
+            binding.tvPlayerAuthor.text = "ЛЮБОВЬ АФАНАСЬЕВА"
+            binding.ivPlayerCover.setImageResource(R.drawable.img_player)
+
+            setupMediaPlayer(R.raw.challenge1)
+        }
+
+        //setupMediaPlayer()
         setupControls()
 
         binding.btnClosePlayer.setOnClickListener {
@@ -31,9 +47,11 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
         }
     }
 
-    private fun setupMediaPlayer() {
-        // Убедитесь, что ваш аудиофайл лежит в res/raw/practice_silence.mp3
-        mediaPlayer = MediaPlayer.create(requireContext(), R.raw.challenge1)
+    private fun setupMediaPlayer(audioResId: Int) {
+
+        mediaPlayer?.release()
+
+        mediaPlayer = MediaPlayer.create(requireContext(), audioResId)
 
         mediaPlayer?.setOnPreparedListener {
             binding.seekBar.max = it.duration
@@ -46,7 +64,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
             binding.tvCurrentTime.text = "00:00"
         }
 
-        // Автоматическое обновление SeekBar
+        // Обновляем SeekBar
         updateSeekBar()
     }
 
@@ -67,19 +85,16 @@ class PlayerFragment : Fragment(R.layout.fragment_player) {
             }
         }
 
-        // Перемотка назад на 10 секунд[cite: 7]
         binding.btnRewind.setOnClickListener {
             val currentPos = mediaPlayer?.currentPosition ?: 0
             mediaPlayer?.seekTo(currentPos - 10000)
         }
 
-        // Перемотка вперед на 10 секунд[cite: 7]
         binding.btnForward.setOnClickListener {
             val currentPos = mediaPlayer?.currentPosition ?: 0
             mediaPlayer?.seekTo(currentPos + 10000)
         }
 
-        // Ручное изменение позиции через SeekBar
         binding.seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 if (fromUser) {

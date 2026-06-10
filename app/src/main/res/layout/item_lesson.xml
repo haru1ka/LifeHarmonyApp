@@ -48,7 +48,6 @@
             android:layout_marginStart="16dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/ivStatusIcon"
             app:layout_constraintStart_toEndOf="@+id/cvNumberBackground"
             app:layout_constraintTop_toTopOf="parent">
 

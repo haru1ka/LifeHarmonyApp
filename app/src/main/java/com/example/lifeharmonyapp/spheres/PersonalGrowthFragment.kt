@@ -1,4 +1,4 @@
-package com.example.lifeharmonyapp.ui.health
+package com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres
 
 import android.graphics.Color
 import android.os.Bundle
@@ -6,18 +6,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.core.graphics.BlendModeColorFilterCompat
 import androidx.core.graphics.BlendModeCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import com.example.lifeharmonyapp.R
 import com.example.lifeharmonyapp.BalanceViewModel
-import com.example.lifeharmonyapp.databinding.FragmentHealthBinding
+import com.example.lifeharmonyapp.R
+import com.example.lifeharmonyapp.databinding.FragmentPersonalGrowthBinding
 
-class HealthFragment : Fragment() {
+class PersonalGrowthFragment : Fragment() {
 
-    private var _binding: FragmentHealthBinding? = null
+    private var _binding: FragmentPersonalGrowthBinding? = null
     private val binding get() = _binding!!
 
     private val viewModel: BalanceViewModel by activityViewModels()
@@ -32,7 +32,7 @@ class HealthFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentHealthBinding.inflate(inflater, container, false)
+        _binding = FragmentPersonalGrowthBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -42,7 +42,7 @@ class HealthFragment : Fragment() {
         initializeProgressIcons()
         setupClickListeners()
 
-        val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ЗДОРОВЬЕ" }?.score ?: 5
+        val currentScore = viewModel.sectorsList.find { it.title.uppercase() == "ЛИЧНОСТНЫЙ РОСТ" }?.score ?: 5
 
         updateProgressIcons(currentScore)
 
@@ -78,11 +78,18 @@ class HealthFragment : Fragment() {
         }
         binding.cardCourses.setOnClickListener {
             val bundle = Bundle().apply {
-                putString("sphere_name", "ЗДОРОВЬЕ")
+                putString("sphere_name", "ЛИЧНОСТНЫЙ РОСТ")
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
+        binding.cardMeditations.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("sphere_name", "ЛИЧНОСТНЫЙ РОСТ")
+            }
+            findNavController().navigate(R.id.action_global_meditationsFragment, bundle)
+        }
     }
+
 
 
     override fun onDestroyView() {

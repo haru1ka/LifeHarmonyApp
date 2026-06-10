@@ -8,8 +8,11 @@ data class Meditation(
     val id: String,
     val title: String,
     val durationMinutes: Int,
+    val audioResId: Int,
     val imageResId: Int,
     val description: String,
     val benefits: String,
-    val sphereType: String
+    val sphereType: String,
+    val authorName: String,
+    val authorAvatarResId: Int
 ) : Parcelable
