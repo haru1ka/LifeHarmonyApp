@@ -156,30 +156,7 @@
             android:textSize="12sp"
             app:layout_constraintTop_toBottomOf="@id/btnPlay" />
 
-        <TextView
-            android:id="@+id/tvTitleTarget"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:fontFamily="@font/carlito_bold"
-            android:text="Эта практика подойдет вам, если:"
-            android:textColor="#4A4A4A"
-            android:textSize="15sp"
-            app:layout_constraintTop_toBottomOf="@id/tvDescription" />
 
-        <TextView
-            android:id="@+id/tvBenefits"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="40dp"
-            android:fontFamily="@font/carlito_regular"
-            android:lineSpacingExtra="6dp"
-            android:text="• Вы часто сомневаетесь в своих решениях...\n• Вам трудно отстаивать личные границы...\n• Вы испытываете страх публичных выступлений..."
-            android:textColor="#4A4A4A"
-            android:textSize="15sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvTitleTarget" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

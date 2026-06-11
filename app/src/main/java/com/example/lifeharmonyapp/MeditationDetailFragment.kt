@@ -27,9 +27,8 @@ class MeditationDetailFragment : BottomSheetDialogFragment(R.layout.fragment_med
             binding.tvPlayText.text = "МЕДИТАЦИЯ «${it.title.uppercase()}»"
 
             binding.tvDescription.text = it.description
-            binding.tvBenefits.text = it.benefits
+            //binding.tvBenefits.text = it.benefits
 
-            // Установка слушателя нажатия ОДИН РАЗ
             binding.btnPlay.setOnClickListener { _ ->
                 val bundle = Bundle().apply {
                     putParcelable("meditation_key", it)

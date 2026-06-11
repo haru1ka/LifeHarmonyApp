@@ -11,7 +11,6 @@ data class Meditation(
     val audioResId: Int,
     val imageResId: Int,
     val description: String,
-    val benefits: String,
     val sphereType: String,
     val authorName: String,
     val authorAvatarResId: Int
