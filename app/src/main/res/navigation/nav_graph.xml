@@ -288,7 +288,16 @@
         android:id="@+id/myDayFragment"
         android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MyDayFragment"
         android:label="MyDayFragment"
-        tools:layout="@layout/fragment_my_day"/>
+        tools:layout="@layout/fragment_my_day">
+        <action
+            android:id="@+id/action_myDayFragment_to_makFragment"
+            app:destination="@id/makFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakFragment"
+        android:label="MakFragment"
+        tools:layout="@layout/fragment_mak"/>
 
 
 </navigation>
