@@ -1,0 +1,62 @@
+package com.example.lifeharmonyapp.com.example.lifeharmonyapp
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import com.example.lifeharmonyapp.R
+import com.example.lifeharmonyapp.databinding.FragmentMyDayBinding
+
+class MyDayFragment : Fragment() {
+
+    private var _binding: FragmentMyDayBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMyDayBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        updateAffirmation(binding.item1.root, R.drawable.ic_heart, "Сегодня я позволяю себе дышать свободно и спокойно")
+        updateAffirmation(binding.item2.root, R.drawable.ic_heart, "Я выбираю проживать этот день ярко и осознанно")
+        updateAffirmation(binding.item3.root, R.drawable.ic_heart, "Моя душа спокойна, и я слышу свою интуицию")
+        updateAffirmation(binding.item4.root, R.drawable.ic_heart, "Мои доходы растут с каждым днём")
+        updateAffirmation(binding.item5.root, R.drawable.ic_heart, "Каждый день я выбираю заботиться о себе")
+        updateAffirmation(binding.item6.root, R.drawable.ic_heart, "В моих отношениях царит взаимопонимание и доверие")
+
+        binding.diaryCard1.setOnClickListener {
+            onDiaryClicked("Дневник благодарностей")
+        }
+
+        binding.diaryCard2.setOnClickListener {
+            onDiaryClicked("Дневник состояния")
+        }
+    }
+
+    private fun updateAffirmation(view: View, iconRes: Int, text: String) {
+        val icon = view.findViewById<ImageView>(R.id.ivIcon)
+        val textView = view.findViewById<TextView>(R.id.tvAffirmationText)
+
+        icon.setImageResource(iconRes)
+        textView.text = text
+    }
+    private fun onDiaryClicked(diaryName: String) {
+        Toast.makeText(context, "Открываю: $diaryName", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

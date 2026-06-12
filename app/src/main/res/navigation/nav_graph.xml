@@ -284,6 +284,11 @@
             android:id="@+id/action_meditationDetailFragment_to_playerFragment"
             app:destination="@id/playerFragment" />
     </dialog>
+    <fragment
+        android:id="@+id/myDayFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MyDayFragment"
+        android:label="MyDayFragment"
+        tools:layout="@layout/fragment_my_day"/>
 
 
 </navigation>

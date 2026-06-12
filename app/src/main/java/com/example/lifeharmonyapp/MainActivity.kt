@@ -36,6 +36,7 @@ class MainActivity : AppCompatActivity() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
                 R.id.homeFragment,
+                R.id.myDayFragment,
                 R.id.balanceFragment,
                 R.id.RelationshipsFragment,
                 R.id.HealthFragment,
@@ -60,7 +61,6 @@ class MainActivity : AppCompatActivity() {
                 R.id.spiritualityFragment,
                 R.id.PersonalGrowthFragment -> {
                     if (bottomNav.selectedItemId != R.id.balanceFragment) {
-                        // Отключаем слушатель на мгновение или просто меняем иконку, чтобы не вызвать рекурсию
                         bottomNav.menu.findItem(R.id.balanceFragment)?.isChecked = true
                     }
                 }
@@ -68,6 +68,11 @@ class MainActivity : AppCompatActivity() {
                 R.id.homeFragment -> {
                     if (bottomNav.selectedItemId != R.id.homeFragment) {
                         bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
+                    }
+                }
+                R.id.myDayFragment -> {
+                    if (bottomNav.selectedItemId != R.id.myDayFragment) {
+                        bottomNav.menu.findItem(R.id.myDayFragment)?.isChecked = true
                     }
                 }
             }

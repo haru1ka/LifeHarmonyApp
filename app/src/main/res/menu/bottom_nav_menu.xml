@@ -5,7 +5,7 @@
         android:icon="@drawable/ic_home"
         android:title="Главная" />
     <item
-        android:id="@+id/homeFragment"
+        android:id="@+id/myDayFragment"
         android:icon="@drawable/ic_my_day"
         android:title="Мой день" />
     <item
