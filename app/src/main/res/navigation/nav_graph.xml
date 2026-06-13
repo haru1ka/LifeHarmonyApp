@@ -297,7 +297,25 @@
         android:id="@+id/makFragment"
         android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakFragment"
         android:label="MakFragment"
-        tools:layout="@layout/fragment_mak"/>
+        tools:layout="@layout/fragment_mak">
+        <action
+            android:id="@+id/action_makFragment_to_makFanFragment"
+            app:destination="@id/makFanFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makFanFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakFanFragment"
+        android:label="MakFanFragment"
+        tools:layout="@layout/fragment_mak_animation">
+        <action
+            android:id="@+id/action_makFanFragment_to_makDetailFragment"
+            app:destination="@id/makDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makDetailFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakDetailFragment"
+        android:label="MakDetailFragment"
+        tools:layout="@layout/fragment_mak_detail"/>
 
 
 </navigation>
