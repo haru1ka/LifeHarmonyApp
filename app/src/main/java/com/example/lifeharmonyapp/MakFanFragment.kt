@@ -22,18 +22,15 @@ class MakFanFragment : Fragment(R.layout.fragment_mak_animation) {
         _binding = FragmentMakAnimationBinding.bind(view)
 
         val cards = listOf(binding.card1, binding.card2, binding.card3, binding.card4, binding.card5)
+        //binding.card1.findViewById<ImageView>(R.id.ivCardImage).setImageResource(R.drawable.img_card_face)
 
         cards.forEach { card ->
             card.setOnClickListener { _ ->
-                // Блокируем дальнейшие клики
                 cards.forEach { it.isEnabled = false }
 
-                // 1. Запускаем анимацию "перекатывания" (собираем карты в центр)
                 performShuffleAnimation(cards) {
-                    // 2. Выбираем любую случайную карту из списка
                     val randomCard = cards.random()
 
-                    // 3. Достаем случайную карту и переворачиваем
                     animateRandomCardToCenter(randomCard)
                 }
             }
@@ -43,7 +40,6 @@ class MakFanFragment : Fragment(R.layout.fragment_mak_animation) {
     private fun performShuffleAnimation(cards: List<View>, onComplete: () -> Unit) {
         val animSet = AnimatorSet()
         val animators = cards.map { card ->
-            // Сбрасываем смещение и поворот, чтобы карты "сошлись" в стопку
             val moveX = ObjectAnimator.ofFloat(card, "translationX", 0f)
             val moveY = ObjectAnimator.ofFloat(card, "translationY", 0f)
             val rotate = ObjectAnimator.ofFloat(card, "rotation", 0f)
@@ -61,11 +57,10 @@ class MakFanFragment : Fragment(R.layout.fragment_mak_animation) {
     }
 
     private fun animateRandomCardToCenter(card: View) {
-        // Устанавливаем максимальный приоритет отрисовки, чтобы карта была сверху
         card.elevation = 100f
 
         card.animate()
-            .translationY(-150f) // Смещаем в центр экрана (настройте под ваш UI)
+            .translationY(-150f)
             .scaleX(1.3f)
             .scaleY(1.3f)
             .setDuration(500)
@@ -81,18 +76,18 @@ class MakFanFragment : Fragment(R.layout.fragment_mak_animation) {
 
         flip.addUpdateListener { animator ->
             val angle = animator.animatedValue as Float
+
             if (angle > 90f) {
-                view.findViewById<ImageView>(R.id.ivCardImage)?.setImageResource(R.drawable.img_card_face)
+                if (view is ImageView) {
+                    view.setImageResource(R.drawable.img_card_face)
+                    view.scaleX = -1f
+                }
             }
         }
 
-        // Добавляем переход после завершения переворота
         flip.addListener(object : AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: Animator) {
-                // Небольшая задержка, чтобы пользователь успел увидеть результат
                 view.postDelayed({
-                    // Переход на экран деталей карты
-                    // Убедитесь, что ID экшена совпадает с вашим nav_graph
                     findNavController().navigate(R.id.action_makFanFragment_to_makDetailFragment)
                 }, 500)
             }

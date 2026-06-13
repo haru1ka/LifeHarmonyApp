@@ -3,8 +3,6 @@ package com.example.lifeharmonyapp.com.example.lifeharmonyapp
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
-import android.os.Handler
-import android.os.Looper
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View

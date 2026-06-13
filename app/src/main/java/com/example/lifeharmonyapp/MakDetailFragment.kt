@@ -15,13 +15,16 @@ class MakDetailFragment : Fragment(R.layout.fragment_mak_detail) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentMakDetailBinding.bind(view)
+        binding.btnHint.paintFlags = binding.btnHint.paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
 
-        // Анимация плавного появления
         binding.mainCard.alpha = 0f
         binding.mainCard.animate().alpha(1f).setDuration(600).start()
 
         binding.btnClose.setOnClickListener {
             findNavController().popBackStack()
+        }
+        binding.btnHint.setOnClickListener {
+            findNavController().navigate(R.id.action_makDetailFragment_to_makHintFragment)
         }
     }
 

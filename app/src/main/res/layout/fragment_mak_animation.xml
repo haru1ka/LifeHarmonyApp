@@ -9,7 +9,6 @@
     android:padding="0dp"
     android:clipChildren="false">
 
-    <!-- Контейнер для карт -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:clipChildren="false"
         android:id="@+id/cardsContainer"
@@ -88,19 +87,17 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Текст -->
     <TextView
         android:id="@+id/chooseCardText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="ВЫБИРАЕМ КАРТУ"
-        android:textColor="#C49A6C"
+        android:textColor="@color/brown"
         android:textSize="14sp"
-        android:letterSpacing="0.15"
-        android:fontFamily="serif"
+        android:fontFamily="@font/zen_old_mincho_semi_bold"
         app:layout_constraintTop_toBottomOf="@id/cardsContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="40dp" />
+        android:layout_marginTop="20dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

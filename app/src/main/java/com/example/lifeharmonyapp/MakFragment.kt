@@ -38,13 +38,10 @@ class MakFragment : Fragment(R.layout.fragment_mak) {
     }
 
     private fun onCardSelected(cardId: Int) {
-        // Создаем bundle для передачи ID карты, если нужно
         val bundle = Bundle().apply {
             putInt("selected_card_id", cardId)
         }
 
-        // Переход на экран анимации
-        // Замените R.id.action_makFragment_to_makFanFragment на ваш ID действия из nav_graph
         findNavController().navigate(
             R.id.action_makFragment_to_makFanFragment,
             bundle

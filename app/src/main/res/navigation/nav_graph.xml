@@ -315,7 +315,16 @@
         android:id="@+id/makDetailFragment"
         android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakDetailFragment"
         android:label="MakDetailFragment"
-        tools:layout="@layout/fragment_mak_detail"/>
+        tools:layout="@layout/fragment_mak_detail">
+        <action
+            android:id="@+id/action_makDetailFragment_to_makHintFragment"
+            app:destination="@id/makHintFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makHintFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakHintFragment"
+        android:label="MakHintFragment"
+        tools:layout="@layout/fragment_mak_hint"/>
 
 
 </navigation>
