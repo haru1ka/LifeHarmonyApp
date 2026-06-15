@@ -5,14 +5,17 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.lifeharmonyapp.data.model.Wish
-import com.example.lifeharmonyapp.data.User // Импорт User из пакета data
-import com.example.lifeharmonyapp.data.UserDao // Импорт UserDao из пакета data
+import com.example.lifeharmonyapp.data.model.WheelScore // 1. Импорт новой модели
+import com.example.lifeharmonyapp.data.User
+import com.example.lifeharmonyapp.data.UserDao
 
-@Database(entities = [User::class, Wish::class], version = 3, exportSchema = false)
+// 2. Добавили WheelScore в entities и подняли версию до 4
+@Database(entities = [User::class, Wish::class, WheelScore::class], version = 4, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun userDao(): UserDao
     abstract fun wishDao(): WishDao
+    abstract fun wheelDao(): WheelDao // 3. Метод доступа к новому DAO
 
     companion object {
         @Volatile

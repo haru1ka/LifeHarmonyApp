@@ -82,8 +82,21 @@ class CareerFragment : Fragment() {
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
-    }
 
+        // --- ЛОГИКА СОХРАНЕНИЯ ОЦЕНКИ ДЛЯ КАРЬЕРЫ ---
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                // Сохраняем в БД и обновляем состояние
+                viewModel.saveScoreToDb(requireContext(), "КАРЬЕРА", newScore)
+
+                // Обновляем UI
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

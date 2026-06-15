@@ -1,12 +1,18 @@
 package com.example.lifeharmonyapp
 
+import android.content.Context
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.LessonBlock
 import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.LessonDetail
 import com.example.lifeharmonyapp.com.example.lifeharmonyapp.data.model.Meditation
+import com.example.lifeharmonyapp.data.AppDatabase
 import com.example.lifeharmonyapp.data.model.Course
 import com.example.lifeharmonyapp.data.model.Lesson
+import com.example.lifeharmonyapp.data.model.WheelScore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class BalanceViewModel : ViewModel() {
 
@@ -36,7 +42,7 @@ class BalanceViewModel : ViewModel() {
                 "Если бы вам остался жить один месяц, что бы вы добавили \n" +
                 "в свою жизнь прямо сегодня?\n" +
                 "\n" +
-                "\n"), "Это сфера, отвечающая за насыщенность существования впечатлениями, эмоциями и ощущением полноты бытия. Она наполняет повседневность красками через новые впечатления, путешествия, творчество и моменты, от которых захватывает дух. Эта область тесно связана с умением замечать прекрасное в мелочах, выходить из рутины и позволять себе спонтанность. Именно яркость превращает череду событий в интересную историю, даря человеку чувство, что он живет не зря.", 7, 90f, R.drawable.ic_plane,iconWidthDp = 25, iconHeightDp = 28),
+                "\n"), "Это сфера, отвечающая за насыщенность существования впечатлениями, эмоциями и ощущением полноты бытия. Она наполняет повседневность красками через новые впечатления, путешествия, творчество и моменты, от которых захватывает дух. Эта область тесно связана с умением замечать прекрасное в мелочах, выходить из рутины и позволять себе спонтанность. Именно яркость превращает череду событий в интересную историю, даря человеку чувство, что он живет не зря.", 7, 90f, R.drawable.ic_plane,iconWidthDp = 25, iconHeightDp = 28),
         Sector("КАРЬЕРА", listOf("Ваша работа забирает у вас силы или дает энергии?\n" +
                 "Если убрать зарплату, занимались бы ты этим хотя бы месяц просто так?\n" +
                 "Ты гордишься тем, чем занимаешься, когда рассказываешь об этом другим?\n" +
@@ -47,7 +53,7 @@ class BalanceViewModel : ViewModel() {
                 "и знаешь ли ты свои актуальные показатели? \n" +
                 "Какие сигналы своего тела ты регулярно игнорируешь?\n" +
                 "Сколько дней за последний месяц вы чувствовали себя  бодрым и полным сил?\n"), "Включает в себя физическое, ментальное, эмоциональное благополучие человека. Ее основу составляют регулярная физическая активность, сбалансированное питание и полноценный отдых для восстановления организма. Это профилактика заболеваний, управление стрессом и внимательное отношение к сигналам собственного тела. Инвестиции в эту сферу являются фундаментом для высокого качества жизни и реализации потенциала во всех остальных областях.", 7, 210f, R.drawable.ic_fitnes,iconWidthDp = 22, iconHeightDp = 32))
-    //В будущем БД
+
     private val _allCourses = androidx.lifecycle.MutableLiveData<List<Course>>(
         listOf(
             Course(
@@ -110,7 +116,6 @@ class BalanceViewModel : ViewModel() {
                 listImageResId = R.drawable.course_2_list,
                 detailImageResId = R.drawable.course_1_detail
             )
-
         )
     )
 
@@ -119,13 +124,13 @@ class BalanceViewModel : ViewModel() {
             "1" -> LessonDetail(
                 id = "1",
                 title = "ЗАКОН ДЕНЕГ",
-                blocks = listOf(LessonBlock.Text("00:00 — Введение \n" +
+                blocks = listOf(LessonBlock.Text("00:00 — Введение \n" +
                         "Как наилучшим образом изучать этот урок: подготовить конспект, выписывать пункты, думать о вреде игнорирования и пользе выполнения, планировать конкретные действия.\n" +
                         "\n" +
                         "(01:30-04:30) Блок 1: Закон ответственности)\n" +
                         "(04:30-07:00) Блок 2: Закон ценности\n" +
                         "(07:00-09:30) Блок 3: Закон остатка\n" +
-                        "(09:30-12:00) Блок 4: Закон окружения\n" +
+                        "(9:30-12:00) Блок 4: Закон окружения\n" +
                         "(12:00-14:00) Блок 5: Закон действия")),
                 homework = "Пропиши, где ты безответственно относишься к жизни. \n" +
                         "Пропиши, откуда тебе нужно забрать ответсвенность. И возьми ответственность в свои руки."
@@ -153,7 +158,7 @@ class BalanceViewModel : ViewModel() {
                 title = "Уверенность",
                 durationMinutes = 12,
                 imageResId = R.drawable.img_player,
-                audioResId = R.raw.challenge1,// Убедитесь, что это Int
+                audioResId = R.raw.challenge1,
                 description = "Эта практика помогает мягко и бережно восстановить контакт \n" +
                         "с внутренней силой, убрать барьеры, мешающие проявлять себя, \n" +
                         "и сформировать устойчивое состояние спокойной уверенности. Через дыхание, визуализацию и работу с телом вы научитесь опираться на себя даже в стрессовых ситуациях.\n" +
@@ -189,7 +194,6 @@ class BalanceViewModel : ViewModel() {
         )
     )
 
-    // В BalanceViewModel.kt
     fun getMeditationsForSphere(sphereName: String): List<Meditation> {
         return _allMeditations.value?.filter { it.sphereType == sphereName } ?: emptyList()
     }
@@ -197,7 +201,6 @@ class BalanceViewModel : ViewModel() {
         return _allCourses.value?.find { it.id == courseId }
     }
 
-    // Модерация
     fun getApprovedCoursesForSphere(sphereName: String): List<Course> {
         return _allCourses.value?.filter {
             it.sphereType.uppercase() == sphereName.uppercase() && it.isApproved
@@ -244,6 +247,26 @@ class BalanceViewModel : ViewModel() {
             currentCourses[courseIndex] = course.copy(lessons = updatedLessons)
 
             _allCourses.value = currentCourses
+        }
+    }
+
+    // НОВЫЙ МЕТОД ДЛЯ СОХРАНЕНИЯ ОЦЕНКИ В БД
+    fun saveScoreToDb(context: Context, sphereName: String, newScore: Int) {
+        // 1. Обновляем список в памяти (для мгновенного отображения в UI)
+        sectorsList.find { it.title.equals(sphereName, true) }?.score = newScore
+
+        // 2. Сохраняем в базу данных
+        CoroutineScope(Dispatchers.IO).launch {
+            val db = AppDatabase.getDatabase(context)
+
+            // Теперь создаем объект только с тремя параметрами: categoryName, score, date
+            val scoreEntity = WheelScore(
+                categoryName = sphereName.uppercase(),
+                score = newScore,
+                date = System.currentTimeMillis() // Записываем текущее время
+            )
+
+            db.wheelDao().saveScores(listOf(scoreEntity))
         }
     }
 }

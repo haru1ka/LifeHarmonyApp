@@ -82,8 +82,21 @@ class SpiritualityFragment : Fragment() {
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
-    }
 
+        // --- ЛОГИКА СОХРАНЕНИЯ ОЦЕНКИ ДЛЯ ДУХОВНОСТИ ---
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                // Сохраняем в БД и обновляем ViewModel
+                viewModel.saveScoreToDb(requireContext(), "ДУХОВНОСТЬ", newScore)
+
+                // Обновляем визуализацию
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

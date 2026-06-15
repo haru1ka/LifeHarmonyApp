@@ -88,9 +88,21 @@ class PersonalGrowthFragment : Fragment() {
             }
             findNavController().navigate(R.id.action_global_meditationsFragment, bundle)
         }
+
+        // --- ЛОГИКА СОХРАНЕНИЯ ОЦЕНКИ ДЛЯ ЛИЧНОСТНОГО РОСТА ---
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                // Сохраняем в БД и обновляем ViewModel
+                viewModel.saveScoreToDb(requireContext(), "ЛИЧНОСТНЫЙ РОСТ", newScore)
+
+                // Обновляем визуализацию
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+            }
+        }
     }
-
-
 
     override fun onDestroyView() {
         super.onDestroyView()

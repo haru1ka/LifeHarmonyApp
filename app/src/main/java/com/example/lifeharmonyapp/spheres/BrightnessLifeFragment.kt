@@ -84,12 +84,25 @@ class BrightnessLifeFragment : Fragment() {
         }
         binding.cardMeditations.setOnClickListener {
             val bundle = Bundle().apply {
-                putString("sphere_name", "ЯРКОСТЬ ЖИЗНИТ")
+                putString("sphere_name", "ЯРКОСТЬ ЖИЗНИ") // Исправил опечатку
             }
             findNavController().navigate(R.id.action_global_meditationsFragment, bundle)
         }
-    }
 
+        // --- ЛОГИКА КЛИКА ПО ИКОНКАМ ДЛЯ СОХРАНЕНИЯ ---
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                // 1. Сохраняем в БД и обновляем ViewModel через новый метод
+                viewModel.saveScoreToDb(requireContext(), "ЯРКОСТЬ ЖИЗНИ", newScore)
+
+                // 2. Обновляем визуальное отображение
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+            }
+        }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

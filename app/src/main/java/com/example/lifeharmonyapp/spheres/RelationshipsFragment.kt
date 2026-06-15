@@ -83,6 +83,20 @@ class RelationshipsFragment : Fragment() {
             }
             findNavController().navigate(R.id.action_global_coursesFragment, bundle)
         }
+
+        // --- ЛОГИКА СОХРАНЕНИЯ ОЦЕНКИ ДЛЯ ОТНОШЕНИЙ ---
+        progressIcons.forEachIndexed { index, view ->
+            view.setOnClickListener {
+                val newScore = index + 1
+
+                // Сохраняем в БД и обновляем ViewModel
+                viewModel.saveScoreToDb(requireContext(), "ОТНОШЕНИЯ", newScore)
+
+                // Обновляем визуализацию
+                updateProgressIcons(newScore)
+                binding.pbCircleProgress.progress = newScore
+            }
+        }
     }
 
 
