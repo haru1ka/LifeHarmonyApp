@@ -93,3 +93,4 @@ class WishImageAdapter(
         notifyDataSetChanged()
     }
 }
+

@@ -4,14 +4,19 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.lifeharmonyapp.data.model.WheelScore // Убедись, что путь импорта верный
+import com.example.lifeharmonyapp.data.model.WheelScore
+import com.example.lifeharmonyapp.data.model.Wish // Импорт новой модели
 
-// Увеличили версию до 3, так как добавили новую таблицу WheelScore
-@Database(entities = [User::class, WheelScore::class], version = 3, exportSchema = false)
+@Database(
+    entities = [User::class, WheelScore::class, Wish::class], // Добавили Wish
+    version = 4, // Увеличили версию
+    exportSchema = false
+)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun userDao(): UserDao
-    abstract fun wheelDao(): WheelDao // Добавили доступ к операциям с колесом
+    abstract fun wheelDao(): WheelDao
+    abstract fun wishDao(): WishDao // Добавили доступ к WishDao
 
     companion object {
         @Volatile
