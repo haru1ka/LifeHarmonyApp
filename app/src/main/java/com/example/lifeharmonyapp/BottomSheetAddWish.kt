@@ -104,7 +104,7 @@ class BottomSheetAddWish(
                     putInt("img", selectedImageRes ?: 0)
                     putString("custom_uri", customImageUri)
                     putString("txt", text)
-                    putInt("target_cell_id", targetCellId)
+                    putInt("target_cell_id", targetCellId) // Сохраняем ID ячейки для БД
                 }
                 parentFragmentManager.setFragmentResult("new_wish", result)
                 dismiss()
