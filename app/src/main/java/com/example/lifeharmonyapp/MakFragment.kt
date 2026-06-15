@@ -24,7 +24,10 @@ class MakFragment : Fragment(R.layout.fragment_mak) {
             findNavController().popBackStack()
         }
 
-        // Настройка кликов для всех 6 карт
+        binding.btnNotice.setOnClickListener {
+            findNavController().navigate(R.id.action_makFragment_to_makInstructionFragment)
+        }
+
         val cards = listOf(
             binding.card1, binding.card2, binding.card3,
             binding.card4, binding.card5, binding.card6
@@ -32,20 +35,37 @@ class MakFragment : Fragment(R.layout.fragment_mak) {
 
         cards.forEachIndexed { index, card ->
             card.root.setOnClickListener {
-                onCardSelected(index + 1)
+                onCardSelected(card.root, index + 1)
             }
         }
     }
 
-    private fun onCardSelected(cardId: Int) {
-        val bundle = Bundle().apply {
-            putInt("selected_card_id", cardId)
+    private fun onCardSelected(selectedCardView: View, cardId: Int) {
+
+        val cardView = selectedCardView as? com.google.android.material.card.MaterialCardView
+
+        if (cardView != null) {
+            cardView.strokeWidth = 5 // Делаем толще для заметности
+            cardView.setStrokeColor(android.content.res.ColorStateList.valueOf(
+                androidx.core.content.ContextCompat.getColor(requireContext(), R.color.brown)
+            ))
         }
 
-        findNavController().navigate(
-            R.id.action_makFragment_to_makFanFragment,
-            bundle
-        )
+        selectedCardView.animate()
+            .translationY(-40f)
+            .setDuration(300)
+            .withEndAction {
+                selectedCardView.postDelayed({
+                    val bundle = Bundle().apply {
+                        putInt("selected_card_id", cardId)
+                    }
+                    findNavController().navigate(
+                        R.id.action_makFragment_to_makFanFragment,
+                        bundle
+                    )
+                }, 300)
+            }
+            .start()
     }
 
     override fun onDestroyView() {

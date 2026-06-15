@@ -54,6 +54,10 @@ class MyDayFragment : Fragment() {
                 findNavController().navigate(R.id.action_myDayFragment_to_makFragment)
             }, 700)
         }
+
+        binding.btnDayMessage.setOnClickListener {
+            findNavController().navigate(R.id.action_myDayFragment_to_dailyMessageFragment)
+        }
     }
 
     private fun updateAffirmation(view: View, iconRes: Int, text: String) {

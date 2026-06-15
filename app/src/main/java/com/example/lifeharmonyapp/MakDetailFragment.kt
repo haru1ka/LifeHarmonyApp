@@ -21,7 +21,7 @@ class MakDetailFragment : Fragment(R.layout.fragment_mak_detail) {
         binding.mainCard.animate().alpha(1f).setDuration(600).start()
 
         binding.btnClose.setOnClickListener {
-            findNavController().popBackStack()
+            findNavController().navigate(R.id.action_makDetailFragment_to_myDayFragment)
         }
         binding.btnHint.setOnClickListener {
             findNavController().navigate(R.id.action_makDetailFragment_to_makHintFragment)

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F3ED"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="15dp">
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_close"
+            app:layout_constraintBottom_toBottomOf="@+id/tvTitle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvTitle" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/zen_old_mincho_black"
+            android:layout_marginTop="27dp"
+            android:layout_marginStart="5dp"
+            android:text="МЕТАФОРИЧЕСКИЕ\nАССОЦИАТИВНЫЕ КАРТЫ"
+            android:textColor="@color/dark_brown"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textView13"
+            android:layout_width="277dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/carlito_regular"
+            android:text="Эта колода — твой проводник в мир подсознания.
+Карта — это отражение твоего внутреннего состояния
+здесь и сейчас. Перед тем, как сделать выбор, задай
+мысленно вопрос картам."
+            android:textColor="@color/brown"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@+id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardInstruction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#E5D8C5"
+            app:cardCornerRadius="15dp"
+            app:cardElevation="0dp"
+            android:layout_marginTop="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView13">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <ImageView
+                    android:id="@+id/imageView5"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_sparkling_stars"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <TextView
+                    android:id="@+id/textView12"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:text="ВАМ НУЖНО ВЫБРАТЬ ОДНУ КАРТУ"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView5"
+                    app:layout_constraintStart_toEndOf="@+id/imageView5"
+                    app:layout_constraintTop_toTopOf="@+id/imageView5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15sp"
+                    android:fontFamily="@font/carlito_regular"
+                    android:text="Не думай слишком долго. Доверься первому импульсу, чувствуй, просто обрати внимание на карту, которая первой притянет взгляд. Именно эта карта станет для тебя ключом к пониманию ситуации."
+                    android:textColor="@color/brown"
+                    android:textSize="12sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView12" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardQuestions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E6DED4"
+            app:strokeWidth="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cardInstruction">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="СЛЕДУЙ ЭТИМ ВОПРОСАМ"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:textColor="@color/dark_brown"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="1. ЧТО БОЛЬШЕ ВСЕГО ПРИВЛЕКЛО МОЁ ВНИМАНИЕ?"
+                    android:textColor="@color/dark_brown"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:textSize="10sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Мы замечаем первым то, что часто связано с нашим текущим состоянием."
+                    android:textColor="#ACB6B3"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/carlito_regular"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="2. ЧТО ЭТА КАРТА МНЕ ПОКАЗЫВАЕТ?"
+                    android:textColor="@color/dark_brown"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:textSize="10sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Кто или что на карте — это я? Что на карте напоминает
+мою ситуацию? Что здесь происходит?"
+                    android:textColor="#ACB6B3"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/carlito_regular"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="3. КАКИЕ ЭМОЦИИ ВЫЗЫВАЕТ ЭТА КАРТА?"
+                    android:textColor="@color/dark_brown"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:textSize="10sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Что я чувствую, когда смотрю на неё Где в теле откликается? Это чувство знакомо мне в жизни?"
+                    android:textColor="#ACB6B3"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/carlito_regular"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="4. ЧТО ЭТА КАРТА ХОЧЕТ МНЕ ПОДСКАЗАТЬ?"
+                    android:textColor="@color/dark_brown"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:textSize="10sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Какой совет даёт эта карта? Что здесь важно заметить? Чего я раньше не видел?"
+                    android:textColor="#ACB6B3"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/carlito_regular"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="5. КАКОЙ ШАГ Я МОГУ СДЕЛАТЬ УЖЕ СЕЙЧАС?"
+                    android:textColor="@color/dark_brown"
+                    android:fontFamily="@font/zen_old_mincho_semi_bold"
+                    android:textSize="10sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Какой первый маленький шаг? Что стоит изменить? Что я могу попробовать уже сегодня?"
+                    android:textColor="#ACB6B3"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/carlito_regular"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
