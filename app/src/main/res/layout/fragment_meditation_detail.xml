@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_bottom_sheet_biege">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <View
+            android:id="@+id/vHandle"
+            android:layout_width="70dp"
+            android:layout_height="3dp"
+            android:background="@color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivCover"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="20dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_player"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/vHandle"
+            app:shapeAppearanceOverlay="@style/SpecificCornerRadius"/>
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:fontFamily="@font/zen_old_mincho_semi_bold"
+            android:text="УВЕРЕННОСТЬ"
+            android:textAllCaps="true"
+            android:textColor="@color/dark_brown"
+            android:textSize="10sp"
+            android:layout_marginTop="20dp"
+            app:layout_constraintEnd_toStartOf="@+id/ivHeart"
+            app:layout_constraintStart_toEndOf="@id/ivCover"
+            app:layout_constraintTop_toTopOf="@id/ivCover" />
+
+        <TextView
+            android:id="@+id/tvDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/carlito_regular"
+            android:text="12 минут"
+            android:textColor="@color/blue"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+        <ImageView
+            android:id="@+id/ivDownload"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:src="@drawable/ic_download"
+            app:layout_constraintBottom_toBottomOf="@+id/ivCover"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ivCover"
+            app:tint="@color/dark_brown" />
+
+        <ImageView
+            android:id="@+id/ivHeart"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginEnd="16dp"
+            android:src="@drawable/ic_like"
+            app:layout_constraintBottom_toBottomOf="@id/ivDownload"
+            app:layout_constraintEnd_toStartOf="@id/ivDownload"
+            app:layout_constraintTop_toTopOf="@id/ivDownload"
+            app:tint="#67370C" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivAuthorAvatar"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="15dp"
+            android:src="@drawable/img_player"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/CircleImageStyle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivCover" />
+
+        <TextView
+            android:id="@+id/tvAuthorLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Автор медитации"
+            android:fontFamily="@font/carlito_regular"
+            android:textColor="@color/brown"
+            android:textSize="10sp"
+            app:layout_constraintStart_toEndOf="@id/ivAuthorAvatar"
+            app:layout_constraintTop_toTopOf="@id/ivAuthorAvatar" />
+
+        <TextView
+            android:id="@+id/tvAuthorName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/zen_old_mincho_semi_bold"
+            android:text="ЛЮБОВЬ АФАНАСЬЕВА"
+            android:textColor="@color/dark_brown"
+            android:layout_marginTop="5dp"
+            android:textSize="8sp"
+            app:layout_constraintStart_toStartOf="@id/tvAuthorLabel"
+            app:layout_constraintTop_toBottomOf="@id/tvAuthorLabel" />
+
+        <LinearLayout
+            android:id="@+id/btnPlay"
+            android:layout_width="match_parent"
+            android:layout_height="61dp"
+            android:layout_marginTop="50dp"
+            android:background="@drawable/btn_meditation_play"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:layout_constraintTop_toBottomOf="@id/ivAuthorAvatar">
+
+            <ImageView
+                android:id="@+id/ivPlayIcon"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginEnd="10dp"
+                android:src="@drawable/ic_play" />
+            <TextView
+                android:id="@+id/tvPlayText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/zen_old_mincho_semi_bold"
+                android:text="МЕДИТАЦИЯ УВЕРЕННОСТИ"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:fontFamily="@font/carlito_regular"
+            android:text="Эта практика помогает мягко и бережно восстановить контакт с внутренней силой..."
+            android:textColor="@color/dark_brown"
+            android:textSize="12sp"
+            app:layout_constraintTop_toBottomOf="@id/btnPlay" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

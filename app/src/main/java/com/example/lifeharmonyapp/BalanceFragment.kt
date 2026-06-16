@@ -1,87 +1,145 @@
-package com.example.lifeharmonyapp
+package com.example.lifeharmonyapp.ui.balance
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.example.lifeharmonyapp.R
+import com.example.lifeharmonyapp.BalanceViewModel
+import com.example.lifeharmonyapp.ScoreBottomSheetFragment
+import com.example.lifeharmonyapp.com.example.lifeharmonyapp.LifeSphere
+import com.example.lifeharmonyapp.data.AppDatabase
+import com.example.lifeharmonyapp.data.model.WheelScore
 import com.example.lifeharmonyapp.databinding.FragmentBalanceBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class BalanceFragment : Fragment(R.layout.fragment_balance) {
+
     private var _binding: FragmentBalanceBinding? = null
     private val binding get() = _binding!!
+
     private val viewModel: BalanceViewModel by activityViewModels()
+    private var currentActiveSphere: LifeSphere = LifeSphere.PERSONAL_GROWTH
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentBalanceBinding.bind(view)
 
-        /* Инициализация данных (пример)
-        //binding.wheelView.sectors = mutableListOf(
-            Sector("ЛИЧНОСТНЫЙ РОСТ", listOf("Вы регулярно узнаете новое, что расширяет ваш кругозор? \n" +
-                    "Вы целенаправленно развиваете новые навыки или улучшаете старые? \n" +
-                    "Какие ваши сильные стороны и зоны роста? \n" +
-                    "Вы анализируете свои поступки и извлекаете из них уроки?\n" +
-                    "Вы чувствуете, что становитесь более осознанным \n" +
-                    "и эмоционально зрелым человеком?",), "Здоровье — это состояние полного физического и душевного благополучия.", 7, -90f, R.drawable.ic_heart,iconWidthDp = 28, iconHeightDp = 28),
-            Sector("Здоровье", listOf("Как ваше самочувствие?", "Спите ли вы 8 часов?"), "Здоровье — это состояние полного физического и душевного благополучия.", 7, -30f, R.drawable.ic_education_thin,iconWidthDp = 39, iconHeightDp = 28),
-            Sector("Здоровье", listOf("Как ваше самочувствие?", "Спите ли вы 8 часов?"), "Здоровье — это состояние полного физического и душевного благополучия.", 7, 30f, R.drawable.ic_yogi,iconWidthDp = 35, iconHeightDp = 28),
-            Sector("Здоровье", listOf("Как ваше самочувствие?", "Спите ли вы 8 часов?"), "Здоровье — это состояние полного физического и душевного благополучия.", 7, 90f, R.drawable.ic_plane,iconWidthDp = 25, iconHeightDp = 28),
-            Sector("Здоровье", listOf("Как ваше самочувствие?", "Спите ли вы 8 часов?"), "Здоровье — это состояние полного физического и душевного благополучия.", 7, 150f, R.drawable.ic_money,iconWidthDp = 20, iconHeightDp = 28),
-            Sector("Здоровье", listOf("Как ваше самочувствие?", "Спите ли вы 8 часов?"), "Здоровье — это состояние полного физического и душевного благополучия.", 7, 210f, R.drawable.ic_fitnes,iconWidthDp = 22, iconHeightDp = 32),
-            // Добавьте остальные 5 сфер аналогично
-        )
-        */
+        loadSectorsFromDb()
+
         binding.wheelView.sectors = viewModel.sectorsList.toMutableList()
 
-        updateUi(0)
+        val initialIndex = viewModel.sectorsList.indexOfFirst { it.title.equals("ЛИЧНОСТНЫЙ РОСТ", ignoreCase = true) }
+        val startIndex = if (initialIndex != -1) initialIndex else 0
 
-        // Переключение сфер по клику на само колесо
+        binding.wheelView.currentActiveIndex = startIndex
+        updateUi(startIndex)
+
         binding.wheelView.onSectorClickListener = { index ->
             binding.wheelView.currentActiveIndex = index
             binding.wheelView.invalidate()
+
+            val selectedSector = viewModel.sectorsList[index]
+            currentActiveSphere = when {
+                selectedSector.title.equals("ЛИЧНОСТНЫЙ РОСТ", true) -> LifeSphere.PERSONAL_GROWTH
+                selectedSector.title.equals("ОТНОШЕНИЯ", true) -> LifeSphere.RELATIONSHIPS
+                selectedSector.title.equals("ЗДОРОВЬЕ", true) -> LifeSphere.HEALTH
+                selectedSector.title.equals("КАРЬЕРА", true) -> LifeSphere.CAREER
+                selectedSector.title.equals("ЯРКОСТЬ ЖИЗНИ", true) -> LifeSphere.BRIGHTNESS_OF_LIFE
+                selectedSector.title.equals("ДУХОВНОСТЬ", true) -> LifeSphere.SPIRITUALITY
+                else -> LifeSphere.PERSONAL_GROWTH
+            }
             updateUi(index)
         }
 
-        // Кнопка обновления открывает BottomSheet
+        binding.pbCircleProgress.setOnClickListener { navigateToActiveSphereScreen() }
+        binding.ivProgressIcon.setOnClickListener { navigateToActiveSphereScreen() }
+
         binding.btnUpdateWheel.setOnClickListener {
             val sheet = ScoreBottomSheetFragment(binding.wheelView.sectors) { updatedSectors ->
-                // Сохраняем измененные оценки в общую ViewModel!
                 viewModel.sectorsList = updatedSectors
-
                 binding.wheelView.sectors = updatedSectors.toMutableList()
                 binding.wheelView.invalidate()
                 updateUi(binding.wheelView.currentActiveIndex)
+                saveSectorsToDb(updatedSectors)
             }
             sheet.show(parentFragmentManager, "FullUpdate")
         }
     }
 
-    private fun updateUi(index: Int) {
-        val allSectors = binding.wheelView.sectors
-        val sector = allSectors[index]
+    private fun loadSectorsFromDb() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val db = AppDatabase.getDatabase(requireContext())
+            val savedScores = db.wheelDao().getLatestScores()
 
-        // 1. Обновляем белую карточку с описанием
-        binding.tvSectorTitle.text = sector.title.uppercase()
-        binding.tvSectorDesc.text = sector.description
-
-        // 2. Расчёт динамического БАЛАНСА для текущей сферы (1 -> 10%, 5 -> 50%)
-        val balancePercent = sector.score * 10
-        binding.tvBalancePercent.text = "$balancePercent%"
-
-        // 3. Расчёт СРЕДНЕГО арифметического по ВСЕМ сферам колеса
-        val totalScore = allSectors.sumOf { it.score }
-        val averageScore = totalScore.toFloat() / allSectors.size
-        // Форматируем до одного знака после запятой (например, 6.2 или 5.0)
-        binding.tvProgressScore.text = String.format("%.1f", averageScore)
-
-        // 4. Обновление центрального круглого прогресс-бара
-        binding.ivProgressIcon.setImageResource(sector.iconResId)
-        binding.pbCircleProgress.progress = sector.score
-
-        // 5. Обновление длинной нижней плашки
-        binding.tvScoreIndicator.text = "${sector.score} из 10"
-        binding.pbHorizontalScore.progress = sector.score // Заполняем бежевым цветом серую шкалу
+            if (savedScores.isNotEmpty()) {
+                withContext(Dispatchers.Main) {
+                    val updatedSectors = viewModel.sectorsList.map { sector ->
+                        val saved = savedScores.find { it.categoryName.equals(sector.title, true) }
+                        if (saved != null) sector.copy(score = saved.score) else sector
+                    }
+                    viewModel.sectorsList = updatedSectors
+                    binding.wheelView.sectors = updatedSectors.toMutableList()
+                    binding.wheelView.invalidate()
+                    updateUi(binding.wheelView.currentActiveIndex)
+                }
+            }
+        }
     }
 
-    override fun onDestroyView() { super.onDestroyView(); _binding = null }
+    private fun saveSectorsToDb(sectors: List<com.example.lifeharmonyapp.Sector>) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val db = AppDatabase.getDatabase(requireContext())
+            val scoreEntities = sectors.map { sector ->
+                WheelScore(categoryName = sector.title.uppercase(), score = sector.score)
+            }
+            db.wheelDao().saveScores(scoreEntities)
+        }
+    }
+
+    private fun updateUi(index: Int) {
+        val allSectors = binding.wheelView.sectors
+        if (allSectors.isEmpty() || index !in allSectors.indices) return
+        val sector = allSectors[index]
+        binding.tvSectorTitle.text = sector.title.uppercase()
+        binding.tvSectorDesc.text = sector.description
+        binding.tvBalancePercent.text = "${sector.score * 10}%"
+        val averageScore = allSectors.sumOf { it.score }.toFloat() / allSectors.size
+        binding.tvProgressScore.text = String.format("%.1f", averageScore)
+        binding.ivProgressIcon.setImageResource(sector.iconResId)
+        binding.pbCircleProgress.progress = sector.score
+        binding.tvScoreIndicator.text = "${sector.score} из 10"
+        binding.pbHorizontalScore.progress = sector.score
+    }
+
+    private fun navigateToActiveSphereScreen() {
+        val sectorName = when (currentActiveSphere) {
+            LifeSphere.PERSONAL_GROWTH -> "ЛИЧНОСТНЫЙ РОСТ"
+            LifeSphere.RELATIONSHIPS -> "ОТНОШЕНИЯ"
+            LifeSphere.HEALTH -> "ЗДОРОВЬЕ"
+            LifeSphere.CAREER -> "КАРЬЕРА"
+            LifeSphere.BRIGHTNESS_OF_LIFE -> "ЯРКОСТЬ ЖИЗНИ"
+            LifeSphere.SPIRITUALITY -> "ДУХОВНОСТЬ"
+        }
+        val score = viewModel.sectorsList.find { it.title.equals(sectorName, true) }?.score ?: 5
+        val bundle = Bundle().apply { putInt("score", score) }
+        val destinationId = when (currentActiveSphere) {
+            LifeSphere.PERSONAL_GROWTH -> R.id.PersonalGrowthFragment
+            LifeSphere.RELATIONSHIPS -> R.id.RelationshipsFragment
+            LifeSphere.HEALTH -> R.id.HealthFragment
+            LifeSphere.CAREER -> R.id.CareerFragment
+            LifeSphere.BRIGHTNESS_OF_LIFE -> R.id.BrightnessLifeFragment
+            LifeSphere.SPIRITUALITY -> R.id.spiritualityFragment
+        }
+        findNavController().navigate(destinationId, bundle)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

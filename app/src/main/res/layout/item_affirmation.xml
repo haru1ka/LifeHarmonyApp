@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginTop="10dp">
+
+    <FrameLayout
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:background="@drawable/layer_list_circle_progress">
+
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_yogi"
+            app:tint="#5E4F44" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvAffirmationText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/carlito_regular"
+        android:text="Пример аффирмации"
+        android:textSize="12sp"
+        android:textColor="#8C8C8C"/>
+
+</LinearLayout>

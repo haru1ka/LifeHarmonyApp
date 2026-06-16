@@ -163,44 +163,199 @@
         android:name="com.example.lifeharmonyapp.StepFragment"
         android:label="StepFragment"
         tools:layout="@layout/fragment_step"/>
+
     <fragment
         android:id="@+id/balanceFragment"
-        android:name="com.example.lifeharmonyapp.BalanceFragment"
+        android:name="com.example.lifeharmonyapp.ui.balance.BalanceFragment"
         android:label="BalanceFragment"
         tools:layout="@layout/fragment_balance"/>
+
     <fragment
         android:id="@+id/PersonalGrowthFragment"
-        android:name="com.example.lifeharmonyapp.ui.personalgrowth.PersonalGrowthFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.PersonalGrowthFragment"
         android:label="PersonalGrowthFragment"
-        tools:layout="@layout/fragment_personal_growth"/>
+        tools:layout="@layout/fragment_personal_growth">
+
+    <argument
+        android:name="score"
+        app:argType="integer"
+        android:defaultValue="0" />
+    </fragment>
+
+
     <fragment
         android:id="@+id/spiritualityFragment"
         android:name="com.example.lifeharmonyapp.ui.spirituality.SpiritualityFragment"
         android:label="SpiritualityFragment"
-        tools:layout="@layout/fragment_spirituality"/>
+        tools:layout="@layout/fragment_spirituality">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
     <fragment
         android:id="@+id/BrightnessLifeFragment"
-        android:name="com.example.lifeharmonyapp.ui.brignessLife.BrightnessLifeFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.BrightnessLifeFragment"
         android:label="BrightnessLifeFragment"
-        tools:layout="@layout/fragment_brightness_life"/>
+        tools:layout="@layout/fragment_brightness_life">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
 
     <fragment
         android:id="@+id/CareerFragment"
-        android:name="com.example.lifeharmonyapp.ui.career.CareerFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.CareerFragment"
         android:label="CareerFragment"
-        tools:layout="@layout/fragment_career"/>
+        tools:layout="@layout/fragment_career">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
 
     <fragment
         android:id="@+id/HealthFragment"
-        android:name="com.example.lifeharmonyapp.ui.health.HealthFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.spheres.HealthFragment"
         android:label="HealthFragment"
-        tools:layout="@layout/fragment_health"/>
+        tools:layout="@layout/fragment_health">
+        <argument
+            android:name="score"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
 
     <fragment
         android:id="@+id/RelationshipsFragment"
         android:name="com.example.lifeharmonyapp.ui.relationships.RelationshipsFragment"
         android:label="RelationshipsFragment"
-        tools:layout="@layout/fragment_relationships"/>
+        tools:layout="@layout/fragment_relationships">
+    <argument
+        android:name="score"
+        app:argType="integer"
+        android:defaultValue="0" />
+    </fragment>
+    <fragment
+        android:id="@+id/coursesFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.CoursesFragment"
+        android:label="CoursesFragment"
+        tools:layout="@layout/fragment_courses_list">
+        <action
+            android:id="@+id/action_coursesFragment_to_courseDetailsFragment"
+            app:destination="@id/courseDetailsFragment" />
+    </fragment>
+    <action android:id="@+id/action_global_coursesFragment" app:destination="@id/coursesFragment"/>
+    <fragment
+        android:id="@+id/courseDetailsFragment"
+        android:name="com.example.lifeharmonyapp.CourseDetailsFragment"
+        android:label="CourseDetailsFragment"
+        tools:layout="@layout/fragment_course_details">
+        <action
+            android:id="@+id/action_courseDetailsFragment_to_courseLessonsFragment"
+            app:destination="@id/courseLessonsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/courseLessonsFragment"
+        android:name="com.example.lifeharmonyapp.ui.lessons.CourseLessonsFragment"
+        android:label="CourseLessonsFragment"
+        tools:layout="@layout/fragment_course_lessons">
+        <action
+            android:id="@+id/action_courseLessonsFragment_to_lessonDetailFragment"
+            app:destination="@id/lessonDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/lessonDetailFragment"
+        android:name="com.example.lifeharmonyapp.LessonDetailFragment"
+        android:label="LessonDetailFragment"
+        tools:layout="@layout/fragment_lesson_detail"/>
+    <fragment
+        android:id="@+id/meditationsFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MeditationsFragment"
+        android:label="MeditationsFragment"
+        tools:layout="@layout/fragment_meditations"/><action android:id="@+id/action_global_meditationsFragment" app:destination="@id/meditationsFragment"/>
+    <dialog
+        android:id="@+id/meditationDetailFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MeditationDetailFragment"
+        android:label="MeditationDetailFragment"
+        tools:layout="@layout/fragment_meditation_detail">
+        <action
+            android:id="@+id/action_meditationDetailFragment_to_playerFragment"
+            app:destination="@id/playerFragment" />
+    </dialog>
+    <fragment
+        android:id="@+id/myDayFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MyDayFragment"
+        android:label="MyDayFragment"
+        tools:layout="@layout/fragment_my_day">
+        <action
+            android:id="@+id/action_myDayFragment_to_makFragment"
+            app:destination="@id/makFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"/>
+        <action
+            android:id="@+id/action_myDayFragment_to_dailyMessageFragment"
+            app:destination="@id/dailyMessageFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"/>
+    </fragment>
+    <fragment
+        android:id="@+id/makFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakFragment"
+        android:label="MakFragment"
+        tools:layout="@layout/fragment_mak">
+        <action
+            android:id="@+id/action_makFragment_to_makFanFragment"
+            app:destination="@id/makFanFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"/>
+        <action
+            android:id="@+id/action_makFragment_to_makInstructionFragment"
+            app:destination="@id/makInstructionFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makFanFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakFanFragment"
+        android:label="MakFanFragment"
+        tools:layout="@layout/fragment_mak_animation">
+        <action
+            android:id="@+id/action_makFanFragment_to_makDetailFragment"
+            app:destination="@id/makDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makDetailFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakDetailFragment"
+        android:label="MakDetailFragment"
+        tools:layout="@layout/fragment_mak_detail">
+        <action
+            android:id="@+id/action_makDetailFragment_to_makHintFragment"
+            app:destination="@id/makHintFragment" />
+        <action
+            android:id="@+id/action_makDetailFragment_to_myDayFragment"
+            app:destination="@id/myDayFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makHintFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakHintFragment"
+        android:label="MakHintFragment"
+        tools:layout="@layout/fragment_mak_hint"/>
+    <fragment
+        android:id="@+id/dailyMessageFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.DailyMessageFragment"
+        android:label="DailyMessageFragment"
+        tools:layout="@layout/fragment_daily_message"/>
+    <fragment
+        android:id="@+id/makInstructionFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakInstructionFragment"
+        android:label="MakInstructionFragment"
+        tools:layout="@layout/fragment_mak_instruction"/>
 
 
 </navigation>

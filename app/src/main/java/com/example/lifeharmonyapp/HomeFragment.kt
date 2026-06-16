@@ -8,25 +8,24 @@ import com.example.lifeharmonyapp.data.BottomSheetChallenge
 import com.example.lifeharmonyapp.databinding.FragmentHomeBinding
 import com.example.lifeharmonyapp.databinding.ItemWishAddBinding
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import com.example.lifeharmonyapp.data.AppDatabase
+import com.example.lifeharmonyapp.data.model.Wish
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    // Карта для быстрого доступа к ячейкам по их ID
     private lateinit var cellsMap: Map<Int, ItemWishAddBinding>
-
-    // Список ячеек для поиска "первой свободной"
     private lateinit var cellsList: List<ItemWishAddBinding>
-    // Добавьте в самый верх HomeFragment к остальным переменным
     private val viewModel: BalanceViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentHomeBinding.bind(view)
         super.onViewCreated(view, savedInstanceState)
 
-        // Инициализируем ячейки
         cellsMap = mapOf(
             R.id.cell_1_1 to binding.cell11,
             R.id.cell_1_2 to binding.cell12,
@@ -38,12 +37,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             R.id.cell_3_3 to binding.cell33
         )
 
-        // Список в порядке заполнения (для логики круга)
         cellsList = listOf(
             binding.cell11, binding.cell12, binding.cell13,
             binding.cell21, binding.cell23,
             binding.cell31, binding.cell32, binding.cell33
         )
+
+        loadWishesFromDatabase()
 
         binding.gridContainer.post {
             if (_binding != null) {
@@ -58,19 +58,18 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val targetCellId = bundle.getInt("target_cell_id")
 
             if (targetCellId == R.id.cell_center) {
-                // ЛОГИКА ДЛЯ КРУГА: Ищем первую ячейку, где текст еще не установлен (скрыт слой AddState)
                 val firstEmptyCell = cellsList.find { it.layoutAddState.visibility == View.VISIBLE }
-                firstEmptyCell?.let { updateCellUI(it, img, txt,bundle) }
+                firstEmptyCell?.let { updateCellUI(it, img, txt, bundle, targetCellId) }
             } else {
-                // ЛОГИКА ДЛЯ КОНКРЕТНОЙ ЯЧЕЙКИ: Обновляем по ID
-                cellsMap[targetCellId]?.let { updateCellUI(it, img, txt,bundle) }
+                cellsMap[targetCellId]?.let { updateCellUI(it, img, txt, bundle, targetCellId) }
             }
         }
 
         setupClickListeners()
 
         binding.cardWheel.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_balanceFragment)
+            val bottomNav = requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+            bottomNav.selectedItemId = R.id.balanceFragment
         }
         binding.tvProfile.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_profileFragment)
@@ -81,7 +80,23 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    private fun updateCellUI(cell: ItemWishAddBinding, img: Int, txt: String, bundle: Bundle) {
+    private fun loadWishesFromDatabase() {
+        val db = AppDatabase.getDatabase(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val savedWishes = db.wishDao().getAllWishes()
+            savedWishes.forEach { wish ->
+                cellsMap[wish.position]?.let { cellBinding ->
+                    val bundle = Bundle().apply {
+                        putString("custom_uri", if (wish.imagePath.startsWith("content")) wish.imagePath else null)
+                        putInt("img", wish.imagePath.toIntOrNull() ?: 0)
+                    }
+                    updateCellUI(cellBinding, bundle.getInt("img"), wish.text, bundle, wish.position, saveToDb = false)
+                }
+            }
+        }
+    }
+
+    private fun updateCellUI(cell: ItemWishAddBinding, img: Int, txt: String, bundle: Bundle, cellId: Int, saveToDb: Boolean = true) {
         val customUri = bundle.getString("custom_uri")
 
         cell.layoutAddState.visibility = View.GONE
@@ -90,38 +105,35 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         cell.ivWishPhoto.visibility = View.VISIBLE
 
         if (!customUri.isNullOrEmpty()) {
-            // Если пришло фото из галереи
             cell.ivWishPhoto.setImageURI(android.net.Uri.parse(customUri))
         } else {
-            // Если пришла картинка из ресурсов
             cell.ivWishPhoto.setImageResource(img)
         }
-    }
 
-    private fun setupClickListeners() {
-        // Клик по кругу
-        binding.cellCenter.setOnClickListener {
-            openBottomSheet(R.id.cell_center)
-        }
-
-        // Клики по ячейкам
-        cellsMap.forEach { (id, cellBinding) ->
-            cellBinding.root.setOnClickListener {
-                openBottomSheet(id)
+        if (saveToDb) {
+            val db = AppDatabase.getDatabase(requireContext())
+            val newWish = Wish(
+                position = cellId,
+                text = txt,
+                sphere = "",
+                imagePath = customUri ?: img.toString()
+            )
+            viewLifecycleOwner.lifecycleScope.launch {
+                db.wishDao().saveOrUpdateWish(newWish)
             }
         }
     }
 
-    private fun openBottomSheet(cellId: Int) {
-        // Забираем список секторов с актуальными оценками
-        val currentSectors = viewModel.sectorsList
-
-        // Передаем этот список в конструктор шторки!
-        val bottomSheet = BottomSheetAddWish(sectors = currentSectors, targetCellId = cellId)
-
-        bottomSheet.arguments = Bundle().apply {
-            putInt("cell_id", cellId)
+    private fun setupClickListeners() {
+        binding.cellCenter.setOnClickListener { openBottomSheet(R.id.cell_center) }
+        cellsMap.forEach { (id, cellBinding) ->
+            cellBinding.root.setOnClickListener { openBottomSheet(id) }
         }
+    }
+
+    private fun openBottomSheet(cellId: Int) {
+        val bottomSheet = BottomSheetAddWish(sectors = viewModel.sectorsList, targetCellId = cellId)
+        bottomSheet.arguments = Bundle().apply { putInt("cell_id", cellId) }
         bottomSheet.show(parentFragmentManager, "BottomSheetAddWish")
     }
 

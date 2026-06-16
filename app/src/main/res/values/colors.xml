@@ -11,4 +11,12 @@
     <color name="slider_color">#D5DAE0</color>
     <color name="light_grey">#ACB6B3</color>
     <color name="beige">#F6F1EB</color>
+    <color name="bg_lesson_card_unlocked">#F6F1EB</color>
+    <color name="bg_lesson_card_locked">#E5E3E0</color>
+    <color name="bg_number_square_locked">#E8E8E8</color>
+    <color name="text_lesson_title_locked">#A0A0A0</color>
+    <color name="text_lesson_subtitle_locked">#F6F1EB</color>
+    <color name="text_number_locked">#D7D6D6</color>
+    <color name="tint_lock_icon">#BDBDBD</color>
+    <color name="blue">#B0C2C9</color>
 </resources>

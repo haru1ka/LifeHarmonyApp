@@ -264,7 +264,7 @@
 
                     <ImageView
                         android:layout_width="6dp"
-                        android:layout_height="10dp"
+                        android:layout_height="9dp"
                         android:src="@drawable/ic_chevron_right"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
