@@ -291,7 +291,18 @@
         tools:layout="@layout/fragment_my_day">
         <action
             android:id="@+id/action_myDayFragment_to_makFragment"
-            app:destination="@id/makFragment" />
+            app:destination="@id/makFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"/>
+        <action
+            android:id="@+id/action_myDayFragment_to_dailyMessageFragment"
+            app:destination="@id/dailyMessageFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"/>
     </fragment>
     <fragment
         android:id="@+id/makFragment"
@@ -300,7 +311,14 @@
         tools:layout="@layout/fragment_mak">
         <action
             android:id="@+id/action_makFragment_to_makFanFragment"
-            app:destination="@id/makFanFragment" />
+            app:destination="@id/makFanFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"/>
+        <action
+            android:id="@+id/action_makFragment_to_makInstructionFragment"
+            app:destination="@id/makInstructionFragment" />
     </fragment>
     <fragment
         android:id="@+id/makFanFragment"
@@ -315,7 +333,29 @@
         android:id="@+id/makDetailFragment"
         android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakDetailFragment"
         android:label="MakDetailFragment"
-        tools:layout="@layout/fragment_mak_detail"/>
+        tools:layout="@layout/fragment_mak_detail">
+        <action
+            android:id="@+id/action_makDetailFragment_to_makHintFragment"
+            app:destination="@id/makHintFragment" />
+        <action
+            android:id="@+id/action_makDetailFragment_to_myDayFragment"
+            app:destination="@id/myDayFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/makHintFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakHintFragment"
+        android:label="MakHintFragment"
+        tools:layout="@layout/fragment_mak_hint"/>
+    <fragment
+        android:id="@+id/dailyMessageFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.DailyMessageFragment"
+        android:label="DailyMessageFragment"
+        tools:layout="@layout/fragment_daily_message"/>
+    <fragment
+        android:id="@+id/makInstructionFragment"
+        android:name="com.example.lifeharmonyapp.com.example.lifeharmonyapp.MakInstructionFragment"
+        android:label="MakInstructionFragment"
+        tools:layout="@layout/fragment_mak_instruction"/>
 
 
 </navigation>
